@@ -3,7 +3,6 @@ title: "About and collaboration"
 description: "What keeps my attention and how I like to work with others."
 ---
 
-Aporix comes from *aporia*. I like to hold on to observations I cannot explain. Speech that sounds a little too fast can turn into [arithmetic we can check sample by sample](/posts/2026-12-30-00-code2wav/).
 
 My interests have grown from network protocols and asynchronous scheduling to streaming speech, inference and agents. One question keeps returning. **As systems grow, can we keep the cost of understanding, changing and verifying one behavior bounded?**
 

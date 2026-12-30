@@ -18,4 +18,4 @@ A client sends A and loses the connection. On a fresh connection it sends B and 
 
 Let the first commit succeed, drop its reply and reconnect. Simulating only a failed send misses this interval.
 
-[QUIC delivery](/protocols/quic-reading/) · [Application commits](/posts/2026-12-30-01-voice-commit/)
+[QUIC delivery](/protocols/quic-reading/)

@@ -18,4 +18,4 @@ description: "一次断线重连，足以让同一连接内的有序交付失去
 
 我会在测试里让第一次提交成功，丢弃回复，然后重连重试。只模拟发包失败，测不到这个窗口。
 
-[QUIC 交付语义](/zh-cn/protocols/quic-reading/) · [应用层提交](/zh-cn/posts/2026-12-30-01-voice-commit/)
+[QUIC 交付语义](/zh-cn/protocols/quic-reading/)

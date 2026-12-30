@@ -1,10 +1,10 @@
 ---
-title: "What belongs in the write-up?"
-description: "Some pieces end before I have an answer."
+title: What I keep here
+description: How I decide whether an older piece still helps.
 ---
 
-“Fix a streaming boundary in Code2Wav and add regression tests” fits a commit log. What I cannot bear to leave out of [the article](/posts/2026-12-30-00-code2wav/) is the offline chunked run in the middle. Without it, every form of chunking looks suspect.
+I prefer to try something a few times and run into an exception I didn’t expect before I sit down to write. By then I can usually point to the moment I changed my mind.
 
-[The experiment with Codex](/posts/2026-12-30-02-a2ui/) has the opposite problem. I know where I kept debugging. I cannot tell how much of that time went into decisions about the interaction. If I wrote down a productivity figure now, I would not even know which interval to measure again.
+An old example may still run long after its advice has expired. Imagine adding a scheduling layer to work around a limitation in a dependency. The dependency fixes it. A reader following the old article now has an extra scheduler to maintain.
 
-One piece ends in code. The other stops at an experiment I want to run. I hope I can still tell how much I knew when I come back to them.
+When I revisit a piece, I ask whether I would make the same choice starting today. If my answer has changed, I want to explain what used to be true and what changed. If all that remains is an obsolete workaround, I take it down.

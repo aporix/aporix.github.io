@@ -12,5 +12,3 @@ Move the first chunk 50 ms earlier while keeping the second fixed. The first sou
 That extra wait at the beginning might still feel slow. I want to know where the second chunk spent those 130 ms. Was synthesis still running, or was finished audio waiting for a packet to fill up?
 
 These numbers are illustrative. For a real trace, I would first record arrival at the player and playable duration for each chunk. With arrival times alone I cannot even tell whether the player ran dry.
-
-If every chunk arrives in time and a tick persists, [check whether adjacent samples join up](/posts/2026-12-30-00-code2wav/).

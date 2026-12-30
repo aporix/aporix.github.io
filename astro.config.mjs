@@ -40,7 +40,7 @@ export default defineConfig({
         {
           label: 'Experiments and code',
           translations: { 'zh-CN': '实验与代码' },
-          items: ['projects', 'projects/code2wav', 'projects/replay', 'systems/cpp-coroutines'],
+          items: ['projects', 'projects/replay', 'systems/cpp-coroutines'],
         },
         {
           label: 'Engineering notes',

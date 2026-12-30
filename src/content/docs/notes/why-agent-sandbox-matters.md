@@ -1,5 +1,5 @@
 ---
-title: "Can a test turn on a real light?"
+title: "Can a test reach a real device?"
 description: "After pointing the code at a fake, ask who can point it back."
 ---
 
@@ -10,5 +10,3 @@ Who supplies the address of the fake? If the process can read real credentials a
 I want the boundary to hold even when the fake address disappears. Use a temporary directory, supply only test data and restrict access to the mock service. Change the address to a second controlled test service that should be unreachable.
 
 Check the refusal at the caller and the receiving log at the second service. A caller exception alone proves little. A successful write followed by a lost reply can also raise an exception.
-
-[What else can the screenshot miss?](/posts/2026-12-30-02-a2ui/)

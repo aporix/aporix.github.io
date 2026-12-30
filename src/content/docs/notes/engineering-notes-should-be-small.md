@@ -1,16 +1,12 @@
 ---
-title: "What will I need next time?"
-description: "Three lines that let me pick up a debugging session."
+title: What will I need next time?
+description: Picking up a debugging session where it stopped.
 ---
 
-If all I write down is “watch the context when chunking,” in six months I will be reading the code from the top again.
+“Occasional stall. Suspect the thread pool.” In six months I will have to guess all over again.
 
-I would keep these lines.
+I would rather keep the sequence that made it stall.
 
-> Same codes. Single pass and offline chunks agree. Only streaming is short.
->
-> Expected 7,680 samples for four frames. Sent 7,125.
->
-> Check where the second slice starts.
+> Use one worker and a queue with one slot. As soon as the worker takes A, insert B. Now let A enqueue its continuation.
 
-The first line rules out one path, the second gives me a breakpoint condition and the third tells me where to look. Why the second window still contains the end of the first deserved [a longer piece](/posts/2026-12-30-00-code2wav/).
+Next time I can stop at the same point and [see who is waiting for whom](/notes/turn-confusion-into-systems/).

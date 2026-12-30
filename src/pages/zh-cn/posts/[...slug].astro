@@ -27,7 +27,12 @@ const next = posts[index - 1];
 <BlogLayout title={post.data.title} description={post.data.description} locale={locale}>
   <article>
     <header>
-      <p class="post-meta">{formatDate(post.data.date, locale)}</p>
+      <p class="post-meta">
+        {formatDate(post.data.date, locale)}
+        {post.data.updated && post.data.updated > post.data.date && (
+          <span> · 更新于 {formatDate(post.data.updated, locale)}</span>
+        )}
+      </p>
       <h1>{post.data.title}</h1>
       <p class="lede">{post.data.description}</p>
       {post.data.tags.length > 0 && (
