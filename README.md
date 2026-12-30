@@ -1,8 +1,14 @@
 # Aporix
 
-[简体中文](https://aporix.github.io/zh-cn/) · [English](https://aporix.github.io/) · [问题索引](https://aporix.github.io/zh-cn/notes/writing-backlog/)
+[简体中文](https://aporix.github.io/zh-cn/) · [English](https://aporix.github.io/) · [待解问题](https://aporix.github.io/zh-cn/notes/writing-backlog/)
 
-A bilingual engineering notebook about real-time interaction, inference, network protocols and the cost of verifying software.
+I write in Chinese and English about speech, inference and the systems I build.
+
+- [Where did 115.6 ms of speech go?](https://aporix.github.io/posts/2026-12-30-00-code2wav/) · [流式语音短了 115.6 毫秒](https://aporix.github.io/zh-cn/posts/2026-12-30-00-code2wav/)
+- [What survives an interruption?](https://aporix.github.io/posts/2026-12-30-01-voice-commit/) · [被打断的半句话](https://aporix.github.io/zh-cn/posts/2026-12-30-01-voice-commit/)
+- [A switch in yesterday’s chat](https://aporix.github.io/posts/2026-12-30-02-a2ui/) · [用 Codex 写一张卡片](https://aporix.github.io/zh-cn/posts/2026-12-30-02-a2ui/)
+
+Run [the sample-index experiment](examples/code2wav.py) with Python 3.10+ using `python3 examples/code2wav.py`. It uses only the standard library.
 
 ## Start with evidence
 

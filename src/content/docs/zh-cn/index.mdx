@@ -1,9 +1,7 @@
 ---
 title: Aporix
-description: AI 基础设施、推理系统、协议和 Agent 原生软件的公开工程知识库。
+description: Aporix 的个人技术博客，写实时语音、推理和软件系统。
 ---
-
-import { LinkCard } from '@astrojs/starlight/components';
 
 我是一个对复杂系统和智能本质保持长期好奇的人。
 
@@ -17,21 +15,18 @@ import { LinkCard } from '@astrojs/starlight/components';
 
 愿与彼此欣赏、独立思考、信守承诺的人，共同探索真正值得解决的问题，共担风险，共享成果，创造经得起时间考验的作品。
 
-## 从一个问题开始
+## 选读
 
-做实时系统时，我经常遇到同一个难题。系统必须在信息还不完整时开始工作，又得在信息改变后，知道哪些结果仍然可信。
+### [流式语音短了 115.6 毫秒，丢的是哪一段？](/zh-cn/posts/2026-12-30-00-code2wav/)
 
-1. [全双工语音里，什么时候该提交状态？](/zh-cn/posts/2026-12-30-01-voice-commit/) 用户把七点改成八点，为什么查天气的任务可以继续？
-2. [请求取消了，什么时候才能回收资源？](/zh-cn/posts/2026-12-30-02-cancellation/) 回调已经拦住，下一段声音为什么还会坏？
-3. [权重量化了，能用原模型预先算好 KV 吗？](/zh-cn/posts/2026-12-30-03-kv-precision/) 两份缓存格式相同，计算结果就能互换吗？
+我在 vLLM-Omni 里修过一个听得出来的 bug。音频里有一声轻响。把声音换成一串整数，7,124 后面竟然跟着 7,680。
 
-## 可以验证的工作
+### [用户打断了半句话，下一轮该记住什么？](/zh-cn/posts/2026-12-30-01-voice-commit/)
 
-<LinkCard title="每个分块边界少了 555 个采样点" description="我在 vLLM-Omni 里定位流式音频缺口的过程、修复和回归测试。" href="/zh-cn/projects/code2wav/" />
-<LinkCard title="回放实验 · 两个闹钟" description="改一次事件顺序，看看确认、写入和回收各发生在什么时候。" href="/zh-cn/projects/replay/" />
+模型写完了第二家店的名字，扬声器刚说完第一家。用户说“就这家吧”。我想把这五秒单独拿出来调试。
 
-## 继续阅读
+### [用 Codex 做了一张能操作的卡片，我开始怀疑自己把问题想简单了](/zh-cn/posts/2026-12-30-02-a2ui/)
 
-[推理系统](/zh-cn/inference-systems/) · [AI 基础设施](/zh-cn/ai-infrastructure/) · [系统编程](/zh-cn/systems/) · [网络协议](/zh-cn/protocols/) · [Agent 工程](/zh-cn/agents/)
+昨天问过灯开没开。今天重新打开那段聊天，卡片上的开关应该在哪边？
 
-[文章](/zh-cn/posts/) · [问题索引](/zh-cn/notes/writing-backlog/) · [关于与合作](/zh-cn/about/) · [RSS](/zh-cn/rss.xml)
+[全部文章](/zh-cn/posts/) · [实验与代码](/zh-cn/projects/) · [工程笔记](/zh-cn/notes/) · [关于与合作](/zh-cn/about/) · [RSS](/zh-cn/rss.xml)

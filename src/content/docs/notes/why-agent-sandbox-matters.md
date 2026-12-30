@@ -1,63 +1,14 @@
 ---
-title: Why Agent Sandbox Matters
-description: Agent autonomy needs execution boundaries before production trust.
+title: "Can a test turn on a real light?"
+description: "After pointing the code at a fake, ask who can point it back."
 ---
 
-An agent becomes powerful when it can act.
+A page test writes to a fake device that appends commands to an in-memory list. Two clicks produce one entry. Good.
 
-It can read files, write code, run commands, call APIs, inspect logs, modify configuration, and continue a task across multiple steps.
+Who supplies the address of the fake? If the process can read real credentials and contact the real service, one wrong address can turn a test into a real operation.
 
-This is also where risk begins.
+I want the boundary to hold even when the fake address disappears. Use a temporary directory, supply only test data and restrict access to the mock service. Change the address to a second controlled test service that should be unreachable.
 
-## Autonomy Without Boundaries Is Not Engineering
+Check the refusal at the caller and the receiving log at the second service. A caller exception alone proves little. A successful write followed by a lost reply can also raise an exception.
 
-It is easy to focus on agent intelligence:
-
-- Can it plan?
-- Can it reason?
-- Can it use tools?
-- Can it complete tasks?
-
-But in real engineering environments, another set of questions matters more:
-
-- What is it allowed to access?
-- What is it allowed to modify?
-- What requires approval?
-- What can be rolled back?
-- What is logged?
-- What is isolated?
-- What happens if it is wrong?
-
-Without answers to these questions, agent autonomy is not a capability. It is an uncontrolled execution path.
-
-## What a Sandbox Provides
-
-A sandbox is not only a security mechanism. It is a control boundary.
-
-A useful agent sandbox should provide:
-
-- file system boundaries
-- command execution limits
-- network access control
-- environment isolation
-- secrets protection
-- dependency control
-- resource limits
-- action logs
-- rollback support
-- approval gates
-- reproducible execution
-
-The goal is not to prevent the agent from being useful. The goal is to make useful action safe enough to repeat.
-
-## Simple Model
-
-```text
-model capability
-  -> tool interface
-  -> execution boundary
-```
-
-Most agent failures are not only model failures. They are boundary failures.
-
-Suppose an agent may edit one page. Provide a disposable workspace and mock writes. Request an out-of-scope change, check the refusal and independently verify that the target stayed unchanged. See [testing an evaluator](/agents/).
+[What else can the screenshot miss?](/posts/2026-12-30-02-a2ui/)

@@ -248,6 +248,22 @@ const pageTitle = title === config.notesTitle ? title : `${title} | Aporix`;
   }
 
   .prose th { background: var(--code-bg); }
+  .prose blockquote {
+    margin: 1.8rem 0;
+    padding: .3rem 1.2rem;
+    border-inline-start: 3px solid var(--accent);
+    color: var(--text);
+    background: var(--panel);
+  }
+
+  .prose blockquote p { margin: .6rem 0; }
+  .prose p { overflow-wrap: anywhere; }
+  .prose h2 { margin-top: 2.75rem; }
+  .prose h2 + p { margin-top: .6rem; }
+  html:lang(zh) .prose p { line-height: 1.95; }
+  html:lang(zh) h1 { line-height: 1.37; text-wrap: pretty; }
+  article > header h1 { font-size: clamp(1.85rem, 4.3vw, 2.65rem); }
+
   .prose img {
     max-width: 100%;
     height: auto;

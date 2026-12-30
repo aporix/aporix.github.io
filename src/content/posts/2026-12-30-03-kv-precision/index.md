@@ -29,6 +29,16 @@ Compare A with B first. Investigate the split point, a duplicated last prefix to
 
 Charge cache reads, transfers, conversions and queuing against the prefill time saved. For short prefixes a hit can make the request slower.
 
+## Cut just before the last token
+
+My worry is that A and B might both answer ten questions correctly and convince me the cache round trip works. Try a short token sequence, 11, 22, 33. Leave sampling off.
+
+Run A in one pass and take the distribution at position 2, counting from zero. For B cache just 11 and 22, restore them and put 33 at position 2. It is surprisingly easy to feed 22 again and measure 11, 22, 22, 33. It runs. It might even finish the sentence plausibly.
+
+Move the cut left by one token. Cache 11 and feed 22, 33. If a large difference disappears, print the actual tokens, positions and valid cache length at every step. The original weights have yet to enter the experiment.
+
+Even if both checks pass, what if C scores better than A? When reproducing a deployed model, a higher mean can hide changes to previously stable answers. When choosing a path for a new service, I would be very interested in that score.
+
 ## A release criterion
 
 Include producer identity and version in the cache key and scope reuse to the appropriate tenant. Set a quality tolerance on replay data. Measure time to first output on cold starts, warm hits and misses. Without those controls I would keep the hybrid path opt-in.

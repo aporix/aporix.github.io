@@ -1,23 +1,20 @@
 ---
-title: "Agent engineering"
-description: "How do we know the generated interface agrees with the action that actually ran?"
+title: "Where does verification time go?"
+description: "A different way to keep time on the next prototype."
 ---
 
-In an interactive prototype, some of the hardest decisions come after the screen looks right. The reply, the card and the alarm on the device can each reflect a different user action.
+Imagine half an hour to implement a feature and two hours staring at the UI. Logging two hours of debugging seems fair until I try to build [the light control](/posts/2026-12-30-02-a2ui/) a second time. What would I do differently?
 
-## Give the evaluator a failure
+A stale query arrives after a successful write and moves the switch back. If we agreed on receipt ordering ahead of time, the implementation missed it. If this is the first time anyone has asked whether a read may override a write, we also spent time designing the behavior.
 
-A pending alarm for seven is superseded by eight before either write. Deliberately let the executor write both in order. The screenshot and the last reply look right. The device has two alarms.
+I want to keep a single line every time I stop. Preferably the question going through my head.
 
-If this passes, fix the evaluator first. Disable revision checks in the [replay lab](/projects/replay/) to reproduce the counterexample.
+> Why did it switch back? When did that read start?
 
-## How I scope a coding task
+If I need timestamps and another reproduction, the tooling is missing something. If the timestamps are there and two people disagree on what a correct result looks like, we have a product decision to make. The screen recordings might be identical.
 
-1. Ask for a state table covering selection, confirmation, commit and receipt. Mark reversible steps.
-2. Let the model suggest actions. Keep version and authority in the application. Render text and controls from the same confirmed state.
-3. Record external writes independently. Reorder receipts, replay a stale click and reopen the page.
-4. Check what the user saw, what the external system did and what the next turn will rely on.
+Another cost can disappear entirely. Sign in, navigate to the page, select the device, wait for state to refresh. How much of that does a better coding model save if I still have to repeat it after every edit?
 
-A read-only card can arrive with the text. A control that changes external state needs a fresh authority and revision check at click time. After a model upgrade I would remove one helper instruction and rerun the same counterexamples to see if it still earns its place.
+Next time I want a small tool that delivers reads and write receipts in any order and can stop between them. Then I would rebuild the same card and count the occasions when only the real UI can settle the question. That count would help me decide whether to work on the tools or the instructions first.
 
-[Local agent workflow](/agents/local-agent-operating-model/) · [Tool permissions](/notes/why-agent-sandbox-matters/)
+[One local change](/agents/local-agent-operating-model/) · [Test the execution boundary](/notes/why-agent-sandbox-matters/)

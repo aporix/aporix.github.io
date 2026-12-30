@@ -1,21 +1,27 @@
 ---
-title: 笔记
-description: 可以逐步生长成系统的小观察和聚焦解释。
+title: "笔记目录"
+description: "按问题找文章，或翻阅早先的技术笔记。"
 ---
 
-笔记是 Aporix 最小的长期单元。
+## 语音与推理
 
-一篇笔记应该保存一个有用观察、问题、模型或权衡。它不需要完整，但需要清晰到以后可以复用。
+- [被打断的半句话该保留多少？](/zh-cn/posts/2026-12-30-01-voice-commit/)
+- [流式解码少了哪段声音？](/zh-cn/posts/2026-12-30-00-code2wav/) · [换个分块大小试试](/zh-cn/projects/code2wav/)
+- [KV 可以换个模型预先算吗？](/zh-cn/posts/2026-12-30-03-kv-precision/) · [推理系统的对照实验](/zh-cn/inference-systems/)
+- [首个 token 之后的停顿](/zh-cn/notes/model-serving-is-not-just-an-api/) · [重试的成本](/zh-cn/ai-infrastructure/) · [取消后的算力算谁的？](/zh-cn/notes/what-is-ai-infrastructure/)
 
-## 从这里开始
+## 写代码这件事
 
-- [为什么是 Aporix](./why-aporix/)
-- [把困惑沉淀为系统](./turn-confusion-into-systems/)
-- [什么是 AI 基础设施？](./what-is-ai-infrastructure/)
-- [模型服务不只是 API](./model-serving-is-not-just-an-api/)
-- [为什么 Agent Sandbox 重要](./why-agent-sandbox-matters/)
-- [工程笔记应该小](./engineering-notes-should-be-small/)
-- [问题索引](./writing-backlog/)
+- [用 Codex 做一张卡片](/zh-cn/posts/2026-12-30-02-a2ui/) · [验证到底花了多少时间？](/zh-cn/agents/)
+- [本地工作区怎么交给 Agent](/zh-cn/agents/local-agent-operating-model/) · [一条越界的测试](/zh-cn/notes/why-agent-sandbox-matters/)
+- [谁还在写缓冲区？](/zh-cn/posts/2026-12-30-02-cancellation/) · [C++ 协程](/zh-cn/systems/cpp-coroutines/) · [性能调优](/zh-cn/systems/performance-tuning/)
 
+## 协议
 
-[查看文章归档](/zh-cn/archive/) · [按标签浏览](/zh-cn/tags/)
+[重试与顺序](/zh-cn/protocols/network-protocol-map/) · [QUIC](/zh-cn/protocols/quic-reading/) · [Kafka](/zh-cn/protocols/kafka-protocol-guide/)
+
+## 写到一半的话题
+
+[还没想清楚的几个问题](/zh-cn/notes/writing-backlog/) · [什么时候改主意](/zh-cn/engineering-philosophy/) · [从哪里开始查](/zh-cn/notes/turn-confusion-into-systems/) · [给自己留多长的笔记](/zh-cn/notes/engineering-notes-should-be-small/)
+
+[按日期翻阅](/zh-cn/archive/) · [标签](/zh-cn/tags/)

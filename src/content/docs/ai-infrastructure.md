@@ -16,7 +16,7 @@ I want the platform to explain all three observations.
 | Executor | Stop request, last use, release | Is obsolete work still running? |
 | Application | Visible result and external receipt | Can the new result replace the old one? |
 
-Transport traces can reveal a reset or delay. To explain why two requests should create one alarm, the application must record which attempt superseded which. Share an operation ID across attempts and give every attempt its own ID. Raw audio and full prompts are usually unnecessary here.
+Transport traces can reveal a reset or delay. To explain a double charge for transcription, I need to know whether two attempts belonged to the same job. Share an operation ID across attempts and give every attempt its own ID. Raw audio and full prompts are usually unnecessary here.
 
 ## A load test I would trust
 

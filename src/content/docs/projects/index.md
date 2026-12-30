@@ -1,17 +1,12 @@
 ---
-title: "Projects and experiments"
-description: "Inspect the evidence behind a decision through upstream changes, code and counterexamples."
+title: "Experiments and code"
+description: "Two browser experiments and one program for a C++20 compiler."
 ---
 
-## Upstream contribution
+[Change the size of an audio chunk](/projects/code2wav/). Enable the fix and the gap vanishes. Turn off overlap and it returns. The experiment reproduces [a slicing bug I fixed in vLLM-Omni](/posts/2026-12-30-00-code2wav/) using sample indices alone.
 
-[Why did streaming audio get shorter?](/projects/code2wav/) follows a decoding bug I fixed in vLLM-Omni. Predict the error from the number of boundaries, then check the measurements and tests in [merged PR #4706](https://github.com/vllm-project/vllm-omni/pull/4706).
+[Delay an old request](/projects/replay/). A deliberately faulty mode leaves two alarms behind even when the last result on screen looks right.
 
-## Runnable examples
+[Compile a C++20 coroutine scheduler](/systems/cpp-coroutines/). Messages arrive B, A, C. Predict the print order before running it.
 
-- [Two alarms](/projects/replay/) lets you swap callback order. Disable the revision guard to see what a final-state test misses.
-- [C++20 message scheduler](/systems/cpp-coroutines/) delivers B, A and C in that order. Predict which coroutine resumes first.
-
-## Site
-
-[Site sources](https://github.com/aporix/aporix.github.io) include the bilingual articles, examples and tests. My [GitHub profile](https://github.com/aporix) outlines my interests. [About and collaboration](/about/) describes how I approach a shared problem.
+[Site source](https://github.com/aporix/aporix.github.io) · [Other work](https://github.com/aporix)

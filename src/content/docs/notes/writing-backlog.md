@@ -1,31 +1,16 @@
 ---
-sidebar:
-  hidden: true
-title: "Question index"
-description: "Find an engineering test by the symptom it investigates."
+title: "Open questions"
+description: "A few questions that got sharper as I wrote."
 ---
 
-## Can a correct final value hide a failure?
+### Could I recompute just a few words?
 
-- [Voice corrections](/posts/2026-12-30-01-voice-commit/) · Turn independent tasks into conditional ones.
-- [Two alarms](/projects/replay/) · Let a stale write through on purpose.
-- [Agent verification](/agents/) · Challenge the evaluator with a known failure.
-- [Tool permissions](/notes/why-agent-sandbox-matters/) · Check authority separately from results.
+If the [interrupted reply](/posts/2026-12-30-01-voice-commit/) is already in the cache, it is tempting to trim at the last complete word. Text, audio and the playback cursor may not agree on that word. Given just the last reliable playhead, what cheaper reference could replace replaying the whole turn? I want a case where partial recomputation fails first.
 
-## What should we check before claiming a speedup?
+### Whose time does speculation save?
 
-- [Streaming audio](/projects/code2wav/) · Fix the input and count samples lost per boundary.
-- [Cache reuse](/posts/2026-12-30-03-kv-precision/) · Separate producer arithmetic from storage format.
-- [Model serving](/ai-infrastructure/) · Account for queues, retries and cancellations.
-- [Performance tuning](/systems/performance-tuning/) · Repeat under identical load.
+On one request the arithmetic looks easy. Guess correctly and save a few hundred milliseconds. Guess wrong and discard the result. In a busy queue, someone else may spend those milliseconds waiting. In the next load test I would separate out requests that used none of the speculative work. [Queues and retries](/ai-infrastructure/)
 
-## Who still holds the state?
+### How detailed should a request be?
 
-- [Cancellation](/posts/2026-12-30-02-cancellation/) · Locate the final memory access.
-- [Coroutines](/systems/cpp-coroutines/) · Find the owner of a waiting handle.
-- [QUIC](/protocols/quic-reading/) · Decide which data can expire.
-- [Kafka](/protocols/kafka-protocol-guide/) · Track partitions and progress by request version.
-
-## Still open
-
-With a fixed compute budget, when does speculative work cost more queue time than it saves? I would replay the same inputs with increasing correction rates, tracking useful response latency and work after cancellation.
+Spelling out receipt ordering might help the [switch example](/posts/2026-12-30-02-a2ui/) work on the first attempt. If a person specifies every branch in advance, how much effort have we actually saved? I want a timer on the writing of the requirements too.

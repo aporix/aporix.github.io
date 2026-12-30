@@ -1,9 +1,7 @@
 ---
 title: Aporix
-description: A public engineering notebook for AI infrastructure, inference systems, protocols, and agent-native software.
+description: Personal essays on speech, inference and the software around them.
 ---
-
-import { LinkCard } from '@astrojs/starlight/components';
 
 I've long been curious about complex systems and the nature of intelligence.
 
@@ -17,21 +15,18 @@ I value honesty and kindness, and I know my own limits. I want us to agree on fa
 
 I hope to work with people who think for themselves, appreciate one another, and keep their word. Together, I’d like to tackle problems worth solving, share the risks and rewards, and build things that last.
 
-## Start with a question
+## Selected writing
 
-Real-time systems often have to start work on incomplete information. When the input changes, which results can we still trust?
+### [Where did 115.6 ms of speech go?](/posts/2026-12-30-00-code2wav/)
 
-1. [When should a voice system commit?](/posts/2026-12-30-01-voice-commit/) An alarm changes from seven to eight. Why can the weather lookup continue?
-2. [When can a cancelled request release its buffer?](/posts/2026-12-30-02-cancellation/) We dropped the callback. What corrupted the next piece of audio?
-3. [Can a quantized model reuse KV from the original weights?](/posts/2026-12-30-03-kv-precision/) What does a matching storage format guarantee?
+A bug I fixed in vLLM-Omni sounded like a faint tick. When I replaced the audio with integers, sample 7,124 had 7,680 for a neighbor.
 
-## Work you can check
+### [What should a voice assistant remember after an interruption?](/posts/2026-12-30-01-voice-commit/)
 
-<LinkCard title="The missing 555 samples" description="How I traced a streaming audio defect in vLLM-Omni, with the patch and regression tests." href="/projects/code2wav/" />
-<LinkCard title="Replay lab · Two alarms" description="Change the order of events and watch confirmation, writes and resource release." href="/projects/replay/" />
+The model has written the name of the second shop. The speaker has barely finished the first. “That one, please.” I want to debug just those five seconds.
 
-## Keep reading
+### [I asked Codex for a card with a switch. Then I opened yesterday’s chat.](/posts/2026-12-30-02-a2ui/)
 
-[Inference](/inference-systems/) · [AI infrastructure](/ai-infrastructure/) · [Systems](/systems/) · [Protocols](/protocols/) · [Agent engineering](/agents/)
+I asked about a light yesterday. Should the switch in that conversation show what the lamp is doing today?
 
-[Posts](/posts/) · [Question index](/notes/writing-backlog/) · [About and collaboration](/about/) · [RSS](/rss.xml)
+[All posts](/posts/) · [Experiments and code](/projects/) · [Notes](/notes/) · [About and collaboration](/about/) · [RSS](/rss.xml)

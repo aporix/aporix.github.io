@@ -9,33 +9,32 @@ It is tempting to return an audio buffer to the pool as soon as the user interru
 
 The callback may be the last thing that happens.
 
-## A failing schedule
+## The old callback was dropped
 
-1. A submits an asynchronous device write into buffer B.
-2. An interruption revokes A’s right to publish. The controller returns B to the pool.
-3. C borrows B and writes fresh audio.
-4. A’s device write completes and overwrites part of C’s audio.
-5. The revision check correctly drops A’s callback. C still plays corrupt audio.
+Give the pool exactly one buffer, B.
 
-Who may publish? Who can still touch this memory? The revision check answers only the first question.
+The first turn submits an asynchronous device write into B. The user interrupts. The controller marks the turn obsolete and returns B to the pool. The next turn borrows a buffer and of course gets B. It fills B with new audio. Only then does the first device write finish, overwriting the start of B.
 
-## Let the last user return the buffer
+At last the first callback runs. The revision check rejects it. There may even be a reassuring log line to that effect.
 
-Acquire a reference before submitting work. On cancellation, serialize the closing of new borrows and the revocation of publication rights under one lock or on one event queue. Ask the executor to stop. Each user releases its reference after its last access.
+The second turn hands B to the player. Its revision is perfectly valid.
 
-| Evidence | Decision it supports |
-| --- | --- |
-| Client disconnected | Stop sending to this connection |
-| Cancellation queued | Wait for the executor |
-| One device operation finished | Drop that operation’s reference |
-| Borrowing closed and all references returned | Reuse this buffer |
+If I only check whether the stale callback enqueued any audio, the program looks fine. I need a different ordering of the logs, grouped by each loan of B. Who acquired it? When did they start writing? When did they touch it for the last time?
 
-Completion must cover the final memory access. A receipt for a stop request is weaker. On timeout I would quarantine the buffer, limit admission and inspect the executor. A timer cannot prove the writer has stopped.
+## Where I would pause the test
 
-## A small regression test
+Replace the device with a fake executor. When a write arrives, keep the destination address without writing anything yet. Interrupt the turn and let its successor try to borrow B.
 
-Use a pool of one. Hold A’s completion, cancel A and let C try to borrow. C should wait or fail. Deliver A’s completion and expect exactly one return. Deliver it twice and the capacity must still be one. Reverse completion and cancellation to check the other race.
+If the loan succeeds now, the test has already found a bug. Fill the new buffer with twos. Then let the old executor write ones to the saved address. The new turn reads ones even if the stale callback does absolutely nothing.
 
-The [replay](/projects/replay/) models a single holder that loses permission to publish while retaining a resource. A real device needs a separate check of the completion contract.
+Delaying just the callback could miss this every time if the device has already finished. It is the **write itself** that needs to happen late.
 
-Related reading · [Coroutine ownership](/systems/cpp-coroutines/) · [Voice commits](/posts/2026-12-30-01-voice-commit/)
+## Who says the writer has stopped?
+
+I want the asynchronous write to hold a reference to B before submission. An interruption closes new borrows, revokes publication rights and asks the executor to stop. The executor releases its reference after confirming its last access. Closing borrows and acquiring a new reference must themselves be ordered.
+
+What if all the executor promises is “I received your stop request”? Waiting one second or ten changes the odds of reproducing the bug. I would quarantine the buffer until I understand the guarantee, and limit how many buffers an unresponsive executor can take out of service.
+
+Finally, deliver the same completion twice. Save the duplicate until the next turn has borrowed B. If a return identifies the buffer by address alone, that old notification can return the new loan. Now the loan number in the log earns its keep.
+
+[Another borrowed handle in a coroutine scheduler](/systems/cpp-coroutines/)

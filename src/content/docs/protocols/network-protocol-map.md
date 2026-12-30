@@ -14,7 +14,7 @@ A client sends A and loses the connection. On a fresh connection it sends B and 
 
 ## Two operations, two rules
 
-“Set it to eight” can carry an expected version checked atomically by the receiver. “Add ten minutes” also needs duplicate detection for that increment. Persist the deduplication record with the local change and specify a retention window.
+“Seek to 30 seconds” can carry an expected version checked atomically by the receiver. “Skip forward ten seconds” also needs duplicate detection for that increment. Persist the deduplication record with the local change and specify a retention window.
 
 Let the first commit succeed, drop its reply and reconnect. Simulating only a failed send misses this interval.
 

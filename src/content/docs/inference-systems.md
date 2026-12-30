@@ -13,7 +13,7 @@ Short requests are fast alone and slow beside long prefixes. Record arrival, com
 
 Fix weights, tokenization, sampling and suffix tokens. Repeat an identical batch to measure baseline variation, then change batch size or neighbors. Locate the first numerical difference and record the gap between the top two candidates. A small perturbation can flip a near tie. After free generation diverges the inputs also differ.
 
-The [cross-precision KV experiment](/posts/2026-12-30-03-kv-precision/) separates serialization from producer arithmetic. The [audio case](/projects/code2wav/) removes upstream randomness entirely.
+The [cross-precision KV experiment](/posts/2026-12-30-03-kv-precision/) separates serialization from producer arithmetic. The [audio case](/posts/2026-12-30-00-code2wav/) removes upstream randomness entirely.
 
 ## Why is memory still high?
 

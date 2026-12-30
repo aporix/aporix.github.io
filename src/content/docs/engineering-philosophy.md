@@ -1,20 +1,20 @@
 ---
-title: "Engineering judgment"
-description: "What evidence would change my mind?"
+title: "Simple for whom?"
+description: "Omit one state and every caller may have to guess."
 ---
 
-I like simple explanations that cover many cases. The more I like an explanation, the more carefully I look for a way to disprove it.
+I like simple designs. When two things look alike I want to see how far I can get with a single concept.
 
-## Find a case that should fail
+Take an asynchronous operation that returns success or failure. One fewer branch for the programmer. Easy documentation. Then someone asks which one a timeout should return.
 
-The last alarm can be correct while an earlier unwanted alarm also exists. That counterexample tests the acceptance criterion itself. [Turn off the revision check](/projects/replay/).
+Failure? The server may have finished. Success? We do not know whether the request arrived.
 
-## Let exceptions shape the abstraction
+The easy decision is to return failure and add a sentence telling callers to check the outcome themselves. Now imagine reading three clients a few months later. One retries. One looks the operation up. One swallows the error and leaves the old value on screen. Understanding a single timeout takes a tour through all three programs.
 
-Cancelling everything in a session is simple. Changing an alarm should also leave an independent weather lookup alone. That counterexample earns a place for explicit dependencies. Conversely, if removing an orchestration layer leaves the same tests green, keeping it needs a fresh reason.
+Keep “outcome unknown” and the interface grows a state. But how can the caller find out what happened? Which ID should it use? How long does that ID last? What does a failed lookup mean after that?
 
-## Keep predictions on record
+Adding an enum alone buys very little.
 
-Before a design review I like to record my prediction, assumptions and failure conditions. When a measurement disagrees, keep both. A corrected judgment often teaches more than an isolated correct answer.
+I have no universal rule for where this belongs. I like to write a little code on both sides of an interface. First the simplest caller, then one that handles timeouts. If the second needs to know exactly when the service persists a result and when it sends a receipt, I go back and look at what I just simplified away.
 
-I expect the same in collaboration. Whoever proposes a hypothesis should explain where it could fail. Whoever decides should revisit the decision as the evidence changes. [Working together](/about/)
+[Can a retry change the order?](/protocols/network-protocol-map/)

@@ -5,7 +5,7 @@ description: Change callback order and inspect writes and resource lifetimes.
 
 import Replay from "../../../components/Replay.astro";
 
-Take the [voice correction](/posts/2026-12-30-01-voice-commit/) one step further. Seven was confirmed but the write is pending. The user changes it to eight and confirms again. Our rule revokes the earlier confirmation for the pending write.
+Consider an interruption just before a write. Seven was confirmed but the write is pending. The user changes it to eight and confirms again. Our rule revokes the earlier confirmation for the pending write.
 
 W1 checks the weather. A1 and A2 prepare alarms for seven and eight. Disable the revision check and swap the completion order.
 

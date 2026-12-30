@@ -1,47 +1,16 @@
 ---
-title: Engineering Notes Should Be Small
-description: Why small notes are better than waiting for perfect long articles.
+title: "What will I need next time?"
+description: "Three lines that let me pick up a debugging session."
 ---
 
-A common writing mistake is waiting until an idea becomes complete.
+If all I write down is “watch the context when chunking,” in six months I will be reading the code from the top again.
 
-In engineering, that often means the note is never written.
+I would keep these lines.
 
-## Small Notes Preserve Observations
+> Same codes. Single pass and offline chunks agree. Only streaming is short.
+>
+> Expected 7,680 samples for four frames. Sent 7,125.
+>
+> Check where the second slice starts.
 
-Many useful engineering insights appear briefly:
-
-- a strange bug
-- a useful command
-- a hidden assumption
-- a trade-off
-- a design boundary
-- a failed experiment
-- a debugging path
-- a performance observation
-
-If not written down quickly, they disappear.
-
-## Small Notes Can Grow
-
-```text
-observation -> note -> cluster -> essay -> project -> system
-```
-
-Five notes about inference behavior can become an inference systems essay. Three notes about agent permissions can become an agent sandbox design. Several protocol notes can become a distributed systems series.
-
-Aporix should grow through accumulation, not pressure.
-
-## Good Small Note
-
-A good small note usually has:
-
-- one question
-- one context
-- one observation
-- one model
-- one conclusion
-
-That is enough.
-
-Narrow “debugging speech” to [samples lost per boundary](/projects/code2wav/) and you can make a prediction, freeze the input and check the outcome. A precise title also tells a reader what evidence to bring.
+The first line rules out one path, the second gives me a breakpoint condition and the third tells me where to look. Why the second window still contains the end of the first deserved [a longer piece](/posts/2026-12-30-00-code2wav/).

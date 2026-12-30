@@ -1,0 +1,59 @@
+---
+const zh = Astro.url.pathname.startsWith('/zh-cn/');
+---
+<audio-seam data-locale={zh ? 'zh' : 'en'}>
+  <fieldset>
+    <legend>{zh ? '116 帧，首块固定为 4 帧' : '116 frames, 4 in the first chunk'}</legend>
+    <label>{zh ? '后续每块帧数' : 'Frames per subsequent chunk'} <strong>25</strong>
+      <input name="chunk" type="range" min="4" max="112" value="25" />
+    </label>
+    <label><input type="checkbox" name="repair" /> {zh ? '从上一次实际停下的位置接着发' : 'Resume at the previous actual endpoint'}</label>
+    <label><input type="checkbox" name="overlap" checked /> {zh ? '保留最多 25 帧历史' : 'Keep up to 25 frames of history'}</label>
+  </fieldset>
+  <output aria-live="polite"></output>
+  <div class="scroll">
+    <table>
+      <thead><tr>{(zh ? ['累计帧数', '发送起点', '终点（不含）', '缺口'] : ['Frames so far', 'Start', 'End (exclusive)', 'Gap']).map(label => <th>{label}</th>)}</tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <noscript>{zh ? '启用 JavaScript 可更改分块大小。' : 'Enable JavaScript to vary chunk size.'}</noscript>
+</audio-seam>
+<script>
+  import { seams } from '../lib/seams.mjs';
+  class AudioSeam extends HTMLElement {
+    connectedCallback() {
+      const input = (name: string) => this.querySelector<HTMLInputElement>('[name=' + name + ']')!;
+      const draw = () => {
+        const chunk = input('chunk').valueAsNumber;
+        this.querySelector('strong')!.textContent = String(chunk);
+        const { rows, missing } = seams(chunk, input('repair').checked, input('overlap').checked ? 25 : 0);
+        const ms = (missing / 24).toFixed(1);
+        this.querySelector('output')!.textContent = this.dataset.locale === 'zh'
+          ? rows.length + ' 块，少 ' + missing + ' 个采样点（' + ms + ' 毫秒）'
+          : rows.length + ' chunks, ' + missing + ' missing samples (' + ms + ' ms)';
+        const body = this.querySelector('tbody')!;
+        body.replaceChildren();
+        for (const item of rows) {
+          const row = body.insertRow();
+          for (const v of [item.end, item.start, item.stop, item.gap]) row.insertCell().textContent = String(v);
+        }
+      };
+      this.oninput = draw;
+      draw();
+    }
+  }
+  if (!customElements.get('audio-seam')) customElements.define('audio-seam', AudioSeam);
+</script>
+<style>
+  audio-seam { display: block; font-variant-numeric: tabular-nums; }
+  fieldset { min-width: 0; padding: 1rem; border: 1px solid var(--sl-color-gray-5); }
+  label, output { display: block; margin: .55rem 0; }
+  label, input { cursor: pointer; }
+  input { accent-color: var(--sl-color-text-accent); }
+  input[type=range] { display: block; width: 100%; margin: .5rem 0 1rem; }
+  strong, output { color: var(--sl-color-text-accent); font-weight: 650; }
+  .scroll { overflow: auto; max-height: 22rem; }
+  table { white-space: nowrap; font-size: .92rem; }
+  th { position: sticky; top: 0; background: var(--sl-color-bg); }
+</style>

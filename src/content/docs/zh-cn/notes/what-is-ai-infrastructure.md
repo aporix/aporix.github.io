@@ -1,50 +1,14 @@
 ---
-title: 什么是 AI 基础设施？
-description: AI 基础设施的工作定义。
+title: "取消请求以后，算力算谁的？"
+description: "客户端已经不等了，执行器还在跑。"
 ---
 
-AI 基础设施是把模型能力变成可靠产品能力的系统层。
+假设我按下取消，十秒后查用量，发现额度还在减少。这时客服需要回答我两件事。我有没有成功取消？后面那段用量还要不要付钱？
 
-模型可以回答问题、生成代码、总结文档、分类意图或生成图像。但产品需要的不只是能力，还需要控制。
+模型服务能说出哪一刻停止计算。网关知道什么时候收到了取消。产品可能承诺从收到取消的那一刻就不再计费。这三件事可以同时成立。
 
-## 模型不是系统
+如果后台只有一个结束时间，取前一个时间，设备忙的那段时间就从成本报表里消失了。取后一个时间，又可能多扣了用户的额度。
 
-生产 AI 系统还需要：
+所以我希望能把一次请求的两笔账对上。一次按对用户的承诺算，一次按资源实际占用算。差额是该查的地方。它可能来自排队中的取消指令，也可能来自一个已经提交、没法中途停下来的计算。
 
-- request routing
-- model selection
-- authentication
-- permission control
-- rate limiting
-- quota
-- logging
-- tracing
-- evaluation
-- fallback
-- degradation
-- cost tracking
-- safety checks
-- deployment
-- rollback
-- monitoring
-- user feedback
-- data governance
-
-没有这些层，模型可能能完成 demo，但无法稳定进入生产。
-
-## 工作定义
-
-AI 基础设施回答四个问题：
-
-```text
-谁可以使用哪种 AI 能力，
-在什么约束下，
-具备什么可见性，
-以及失败时如何 fallback？
-```
-
-应用表达意图。基础设施控制访问、执行、观察和失败行为。模型提供能力。
-
-生产系统需要的是被治理的能力。
-
-用[一次重试](/zh-cn/ai-infrastructure/)检查这个定义。一次业务动作消费了两次计算，网关能否把两笔成本归到同一个操作上？
+[一次请求为什么在日志里出现了两次](/zh-cn/ai-infrastructure/) · [缓冲区什么时候能还回去](/zh-cn/posts/2026-12-30-02-cancellation/)

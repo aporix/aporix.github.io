@@ -1,50 +1,14 @@
 ---
-title: What Is AI Infrastructure?
-description: A working definition of AI infrastructure.
+title: "Who pays for work after cancellation?"
+description: "The client has left. The executor is still running."
 ---
 
-AI infrastructure is the system layer that turns model capability into reliable product capability.
+Imagine cancelling a request and watching the quota keep falling ten seconds later. Did the cancellation go through? Do I have to pay for those ten seconds?
 
-A model can answer questions, generate code, summarize documents, classify intent, or produce images. But a product needs more than capability. It needs control.
+The executor knows when computation stopped. The gateway knows when the cancellation arrived. The product may promise to stop charging at receipt. All three facts can coexist.
 
-## The Model Is Not the System
+Keep only the earlier timestamp and the busy device disappears from the cost report too soon. Keep only the later one and the customer may be overcharged.
 
-A production AI system also needs:
+I want to reconcile the usage we bill with the resources we consumed. The difference is worth investigating. It could be a stop message stuck in a queue or a computation that cannot stop midway.
 
-- request routing
-- model selection
-- authentication
-- permission control
-- rate limiting
-- quota
-- logging
-- tracing
-- evaluation
-- fallback
-- degradation
-- cost tracking
-- safety checks
-- deployment
-- rollback
-- monitoring
-- user feedback
-- data governance
-
-Without these layers, the model may work in a demo but fail in production.
-
-## A Working Definition
-
-AI infrastructure answers four questions:
-
-```text
-Who can use which AI capability,
-under what constraints,
-with what visibility,
-and with what fallback behavior?
-```
-
-The application expresses intent. The infrastructure controls access, execution, observation, and failure behavior. The model provides capability.
-
-Production systems need governed capability.
-
-Test the definition with [one retry](/ai-infrastructure/). A user action consumed two attempts. Can the gateway account for both under the same operation?
+[One operation, two attempts](/ai-infrastructure/) · [Returning a buffer](/posts/2026-12-30-02-cancellation/)

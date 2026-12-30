@@ -1,53 +1,16 @@
 ---
-title: 模型服务不只是 API
-description: 为什么 model serving 是系统问题，而不只是 endpoint。
+title: "第一个字很快，怎么听起来还是慢？"
+description: "把生成曲线和播放进度放到同一张纸上。"
 ---
 
-把 model serving 看成简单 API 很诱人。
+假设点击后的第 200 毫秒，屏幕上出现第一个字。合成器在第 400 毫秒交出 120 毫秒的音频。播放器立刻开播。第二块在第 650 毫秒才到。
 
-发送请求，运行模型，返回结果。
+这段声音在第 520 毫秒就播完了。下一块还得等 130 毫秒。
 
-这个视角适合 demo，不适合生产。
+现在有两个方案。一个把首块再提前 50 毫秒，第二块照旧。另一个让首块晚 130 毫秒再播，第二块也照旧。前者首响更快，中间却要停 180 毫秒。后者起步更慢，刚好能接上。
 
-## 简单视角
+当然，第二种也可能让人觉得系统没反应。我想知道那 130 毫秒到底等在了哪里。第二块还没算完，还是算完了等着拼包？这两种情况需要改的地方相隔很远。
 
-```text
-client -> model API -> response
-```
+这些数字是为了把账算清楚。真要排查，先给每块音频留两个数，抵达播放器的时刻和可播放的时长。只有抵达时刻，我甚至不知道播放器有没有断过粮。
 
-它隐藏了大部分真实系统：
-
-- scheduling
-- batching
-- GPU memory
-- rate limiting
-- model versioning
-- fallback
-- observability
-- cost
-- failure
-
-生产 serving 活在这些隐藏部分里。
-
-## 真实路径
-
-```text
-client
-  -> auth
-  -> quota / rate limit
-  -> routing
-  -> model selection
-  -> scheduler
-  -> runtime
-  -> GPU memory
-  -> postprocess
-  -> logging / tracing
-  -> evaluation
-  -> response
-```
-
-每一层都引入决策。谁可以调用这个模型？哪个模型处理这个请求？这个请求是否应该被 batching？GPU 满了怎么办？成本超预算怎么办？
-
-Serving 不是函数调用。Serving 是控制系统。
-
-[取消请求的例子](/zh-cn/posts/2026-12-30-02-cancellation/)里，客户端已经退出，执行器仍可能写入缓冲区。只压测接口返回时间，很容易错过资源真正可复用的时间。
+另一个方向也容易看错。如果每块都及时送到，声音仍有规律地响一下，可以[查一下相邻两块的样本有没有接上](/zh-cn/posts/2026-12-30-00-code2wav/)。

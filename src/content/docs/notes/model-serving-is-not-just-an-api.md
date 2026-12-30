@@ -1,59 +1,16 @@
 ---
-title: Model Serving Is Not Just an API
-description: Why model serving is a system problem, not merely an endpoint.
+title: "A fast first token and a slow-sounding answer"
+description: "Put generation and playout on the same clock."
 ---
 
-It is tempting to think of model serving as a simple API problem.
+Imagine the first word appears 200 ms after a tap. At 400 ms the synthesizer delivers 120 ms of audio. Playback starts immediately. The next chunk arrives at 650 ms.
 
-Send a request. Run the model. Return a response.
+The player runs dry at 520 ms. That leaves a 130 ms pause.
 
-That view is useful for a demo. It is not enough for production.
+Move the first chunk 50 ms earlier while keeping the second fixed. The first sound comes sooner and the pause grows to 180 ms. Delay playback by 130 ms instead and the chunks just meet.
 
-## The Simple View
+That extra wait at the beginning might still feel slow. I want to know where the second chunk spent those 130 ms. Was synthesis still running, or was finished audio waiting for a packet to fill up?
 
-```text
-client -> model API -> response
-```
+These numbers are illustrative. For a real trace, I would first record arrival at the player and playable duration for each chunk. With arrival times alone I cannot even tell whether the player ran dry.
 
-This hides most of the real system:
-
-- scheduling
-- batching
-- GPU memory
-- rate limiting
-- model versioning
-- fallback
-- observability
-- cost
-- failure
-
-Production serving lives in the hidden part.
-
-## The Real View
-
-```text
-client
-  -> auth
-  -> quota / rate limit
-  -> routing
-  -> model selection
-  -> scheduler
-  -> runtime
-  -> GPU memory
-  -> postprocess
-  -> logging / tracing
-  -> evaluation
-  -> response
-```
-
-Each layer introduces decisions. Who is allowed to call this model? Which model should handle this request? Should this request be batched? Can it wait? What if the GPU is full? What if cost exceeds budget?
-
-Serving is not a function call. Serving is a control system.
-
-## Better Mental Model
-
-Model serving is a runtime control layer for model capability.
-
-It controls how model capability is accessed, scheduled, observed, constrained, and evolved. The endpoint is only the surface.
-
-In [the cancellation example](/posts/2026-12-30-02-cancellation/), a client has gone away while a device can still write. Timing the endpoint alone misses the moment capacity returns.
+If every chunk arrives in time and a tick persists, [check whether adjacent samples join up](/posts/2026-12-30-00-code2wav/).
