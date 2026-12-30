@@ -1,18 +1,23 @@
 ---
-title: Agent Infrastructure
-description: Notes on local agents, automation, and developer tooling.
+title: "Agent engineering"
+description: "How do we know the generated interface agrees with the action that actually ran?"
 ---
 
-This section is for practical agent engineering.
+In an interactive prototype, some of the hardest decisions come after the screen looks right. The reply, the card and the alarm on the device can each reflect a different user action.
 
-Good topics:
+## Give the evaluator a failure
 
-- local coding-agent workflows
-- tool permissions and safety boundaries
-- browser and shell automation
-- repeatable debugging routines
-- documentation and handoff automation
+A pending alarm for seven is superseded by eight before either write. Deliberately let the executor write both in order. The screenshot and the last reply look right. The device has two alarms.
 
-## Starter notes
+If this passes, fix the evaluator first. Disable revision checks in the [replay lab](/projects/replay/) to reproduce the counterexample.
 
-- [Local Agent Operating Model](./local-agent-operating-model/)
+## How I scope a coding task
+
+1. Ask for a state table covering selection, confirmation, commit and receipt. Mark reversible steps.
+2. Let the model suggest actions. Keep version and authority in the application. Render text and controls from the same confirmed state.
+3. Record external writes independently. Reorder receipts, replay a stale click and reopen the page.
+4. Check what the user saw, what the external system did and what the next turn will rely on.
+
+A read-only card can arrive with the text. A control that changes external state needs a fresh authority and revision check at click time. After a model upgrade I would remove one helper instruction and rerun the same counterexamples to see if it still earns its place.
+
+[Local agent workflow](/agents/local-agent-operating-model/) · [Tool permissions](/notes/why-agent-sandbox-matters/)

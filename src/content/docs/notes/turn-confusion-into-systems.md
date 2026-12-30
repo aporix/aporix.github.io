@@ -42,3 +42,5 @@ First, describe what is happening. Then ask what must be true for this behavior 
 Every confusing problem can become a note. Every note can become a model. Every model can become part of a system.
 
 The goal is not to look certain. The goal is to become clearer over time.
+
+In [Two alarms](/projects/replay/) the final reply can look perfect while an unwanted alarm remains. Check every write and keep that counterexample in the test suite.

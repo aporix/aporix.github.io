@@ -36,12 +36,8 @@ flowchart LR
   Publish --> Prune["Archive or delete stale material"]
 ```
 
-## Practical checklist
+## Write acceptance conditions first
 
-- Is the repository still useful to another reader?
-- Does the README explain the purpose without hidden context?
-- Are old experiments archived instead of left public by accident?
-- Can new writing be added with Markdown instead of code changes?
-- Is the public profile pointing to the best maintained material?
+For a scheduler change, ask for a reproducible failing event order, name the allowed files and require the rationale, test command and untested edges. Keep one unseen ordering for review.
 
-This is the operating rule for this account: public surfaces should explain maintained work and avoid exposing stale or non-public context.
+For external writes, log proposed operations in a fake executor before granting real execution. Check which effects already occurred before reverting code.

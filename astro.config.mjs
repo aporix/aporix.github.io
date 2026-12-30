@@ -6,7 +6,8 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Aporix',
-      description: 'Systems, network protocols, and agent infrastructure.',
+      disable404Route: true,
+      description: 'Real-time AI, inference, systems programming and network protocols.',
       defaultLocale: 'root',
       locales: {
         root: {
@@ -39,9 +40,14 @@ export default defineConfig({
           translations: { 'zh-CN': '开始' },
           items: [
             { label: 'Home', translations: { 'zh-CN': '首页' }, slug: 'index' },
-            { label: 'About', translations: { 'zh-CN': '关于' }, slug: 'about' },
-            { label: 'Writing System', translations: { 'zh-CN': '写作系统' }, slug: 'writing-system' },
+            { label: 'About and collaboration', translations: { 'zh-CN': '关于与合作' }, slug: 'about' },
+            { label: 'Question index', translations: { 'zh-CN': '问题索引' }, slug: 'notes/writing-backlog' },
           ],
+        },
+        {
+          label: 'Projects',
+          translations: { 'zh-CN': '项目' },
+          items: [{ autogenerate: { directory: 'projects' } }],
         },
         {
           label: 'AI Systems',
@@ -62,14 +68,9 @@ export default defineConfig({
           items: [{ autogenerate: { directory: 'protocols' } }],
         },
         {
-          label: 'Agent Infrastructure',
-          translations: { 'zh-CN': 'Agent 基础设施' },
+          label: 'Agent engineering',
+          translations: { 'zh-CN': 'Agent 工程' },
           items: [{ autogenerate: { directory: 'agents' } }],
-        },
-        {
-          label: 'Projects',
-          translations: { 'zh-CN': '项目' },
-          items: [{ autogenerate: { directory: 'projects' } }],
         },
         {
           label: 'Notes',
@@ -79,7 +80,8 @@ export default defineConfig({
         {
           label: 'Engineering Philosophy',
           translations: { 'zh-CN': '工程哲学' },
-          items: [{ label: 'Engineering Philosophy', translations: { 'zh-CN': '工程哲学' }, slug: 'engineering-philosophy' }],
+          items: [{ label: 'Engineering judgment', translations: { 'zh-CN': '工程判断' }, slug: 'engineering-philosophy' },
+            { label: 'Writing notes', translations: { 'zh-CN': '写作方法' }, slug: 'writing-system' }],
         },
       ],
     }),

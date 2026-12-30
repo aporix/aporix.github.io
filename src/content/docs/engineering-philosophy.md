@@ -1,44 +1,20 @@
 ---
-title: Engineering Philosophy
-description: Systems thinking, leverage, abstraction, engineering judgment, and long-term technical growth.
+title: "Engineering judgment"
+description: "What evidence would change my mind?"
 ---
 
-Engineering is not only implementation. It is judgment under constraints.
+I like simple explanations that cover many cases. The more I like an explanation, the more carefully I look for a way to disprove it.
 
-What should be simplified? What should be exposed? What should be hidden? What should be measured? What should be automated? What should be refused?
+## Find a case that should fail
 
-## Why Philosophy Belongs in Engineering
+The last alarm can be correct while an earlier unwanted alarm also exists. That counterexample tests the acceptance criterion itself. [Turn off the revision check](/projects/replay/).
 
-Every engineering system carries assumptions.
+## Let exceptions shape the abstraction
 
-Some assumptions are technical:
+Cancelling everything in a session is simple. Changing an alarm should also leave an independent weather lookup alone. That counterexample earns a place for explicit dependencies. Conversely, if removing an orchestration layer leaves the same tests green, keeping it needs a fresh reason.
 
-- latency matters more than throughput
-- consistency matters more than availability
-- memory is the bottleneck
-- retries are safe
-- logs are enough
-- the model output can be trusted
+## Keep predictions on record
 
-Some assumptions are organizational:
+Before a design review I like to record my prediction, assumptions and failure conditions. When a measurement disagrees, keep both. A corrected judgment often teaches more than an isolated correct answer.
 
-- this metric represents value
-- this process prevents risk
-- this platform will be reused
-- this roadmap reflects real demand
-- this team has ownership
-- this project has leverage
-
-Engineering philosophy is the practice of making those assumptions visible.
-
-## Core Belief
-
-Confusion is not only a problem. Confusion is often a signal that the current model is insufficient.
-
-If handled well, confusion can become:
-
-```text
-confusion -> question -> structure -> system -> leverage
-```
-
-That is the deeper theme of Aporix.
+I expect the same in collaboration. Whoever proposes a hypothesis should explain where it could fail. Whoever decides should revisit the decision as the evidence changes. [Working together](/about/)

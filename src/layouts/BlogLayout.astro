@@ -21,6 +21,8 @@ const pageTitle = title === config.notesTitle ? title : `${title} | Aporix`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" />
     <title>{pageTitle}</title>
     <link rel="alternate" type="application/rss+xml" title={`${config.title} RSS`} href={config.rssPath} />
   </head>
@@ -32,7 +34,7 @@ const pageTitle = title === config.notesTitle ? title : `${title} | Aporix`;
         <a href={config.archivePath}>{config.nav.archive}</a>
         <a href={config.tagsPath}>{config.nav.tags}</a>
         <a href={config.rssPath}>{config.nav.rss}</a>
-        <a href={getAlternateHref(locale)}>{config.nav.switchLocale}</a>
+        <a href={getAlternateHref(locale, Astro.url.pathname)}>{config.nav.switchLocale}</a>
         <a href="https://github.com/aporix">{config.nav.github}</a>
       </nav>
     </header>
@@ -142,7 +144,8 @@ const pageTitle = title === config.notesTitle ? title : `${title} | Aporix`;
   h1 {
     margin: 0;
     font-size: clamp(2.2rem, 4vw, 3.4rem);
-    line-height: 1.05;
+    line-height: 1.19;
+    overflow-wrap: anywhere;
   }
 
   h2 {
@@ -229,6 +232,22 @@ const pageTitle = title === config.notesTitle ? title : `${title} | Aporix`;
     line-height: 1.25;
   }
 
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: .95rem;
+  }
+
+  .prose th, .prose td {
+    min-width: 7rem;
+    text-align: start;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+    padding: .55rem;
+  }
+
+  .prose th { background: var(--code-bg); }
   .prose img {
     max-width: 100%;
     height: auto;

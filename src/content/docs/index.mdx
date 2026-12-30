@@ -3,7 +3,7 @@ title: Aporix
 description: A public engineering notebook for AI infrastructure, inference systems, protocols, and agent-native software.
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { LinkCard } from '@astrojs/starlight/components';
 
 I've long been curious about complex systems and the nature of intelligence.
 
@@ -17,85 +17,21 @@ I value honesty and kindness, and I know my own limits. I want us to agree on fa
 
 I hope to work with people who think for themselves, appreciate one another, and keep their word. Together, I’d like to tackle problems worth solving, share the risks and rewards, and build things that last.
 
-## About this site
+## Start with a question
 
-Aporix is a public engineering notebook for AI infrastructure, inference systems, protocols, and agent-native software.
+Real-time systems often have to start work on incomplete information. When the input changes, which results can we still trust?
 
-**Turn confusion into systems.**
+1. [When should a voice system commit?](/posts/2026-12-30-01-voice-commit/) An alarm changes from seven to eight. Why can the weather lookup continue?
+2. [When can a cancelled request release its buffer?](/posts/2026-12-30-02-cancellation/) We dropped the callback. What corrupted the next piece of audio?
+3. [Can a quantized model reuse KV from the original weights?](/posts/2026-12-30-03-kv-precision/) What does a matching storage format guarantee?
 
-Engineering often begins with confusion: an unstable problem, an unclear boundary, or a contradiction that has not yet been structured. Aporix is where I turn that confusion into reusable models, notes, diagrams, and projects.
+## Work you can check
 
-## Start here
+<LinkCard title="The missing 555 samples" description="How I traced a streaming audio defect in vLLM-Omni, with the patch and regression tests." href="/projects/code2wav/" />
+<LinkCard title="Replay lab · Two alarms" description="Change the order of events and watch confirmation, writes and resource release." href="/projects/replay/" />
 
-<CardGrid>
-  <Card title="Recent Posts" icon="open-book" link="/posts/">
-    Chronological notes with tags, archive pages, and RSS.
-  </Card>
-  <Card title="Writing System" icon="pencil" link="/writing-system/">
-    How this site is organized for long-term technical writing.
-  </Card>
-  <Card title="What Is AI Infrastructure?" icon="seti:config" link="/notes/what-is-ai-infrastructure/">
-    A working definition of the control layer around production AI capability.
-  </Card>
-  <Card title="Model Serving Is Not Just an API" icon="setting" link="/notes/model-serving-is-not-just-an-api/">
-    Why serving is a runtime control problem, not only an endpoint.
-  </Card>
-  <Card title="Local Agent Operating Model" icon="rocket" link="/agents/local-agent-operating-model/">
-    A practical model for using coding agents without losing engineering control.
-  </Card>
-  <Card title="C++20 Coroutine Scheduler" icon="setting" link="/systems/cpp-coroutines/">
-    A lightweight message-driven coroutine example using C++20.
-  </Card>
-  <Card title="Kafka Protocol Guide" icon="seti:json" link="/protocols/kafka-protocol-guide/">
-    Notes on Kafka request/response APIs, partition metadata, batching, and wire formats.
-  </Card>
-</CardGrid>
+## Keep reading
 
-## Sections
+[Inference](/inference-systems/) · [AI infrastructure](/ai-infrastructure/) · [Systems](/systems/) · [Protocols](/protocols/) · [Agent engineering](/agents/)
 
-<CardGrid>
-  <Card title="AI Infrastructure" icon="seti:config" link="/ai-infrastructure/">
-    Model gateways, observability, deployment, reliability, cost governance, and platform control.
-  </Card>
-  <Card title="Inference Systems" icon="setting" link="/inference-systems/">
-    Scheduling, batching, KV cache, runtime behavior, GPU memory, correctness, and performance debugging.
-  </Card>
-  <Card title="Protocols" icon="seti:json" link="/protocols/">
-    QUIC, Kafka, RPC, proxies, transport behavior, and protocol reading notes.
-  </Card>
-  <Card title="Agent Infrastructure" icon="rocket" link="/agents/">
-    Local automation, coding agents, tool orchestration, and practical developer workflows.
-  </Card>
-  <Card title="Systems Engineering" icon="setting" link="/systems/">
-    Runtime behavior, async systems, testing, CI, performance, reliability, and production engineering.
-  </Card>
-  <Card title="Engineering Philosophy" icon="pencil" link="/engineering-philosophy/">
-    Systems thinking, leverage, abstraction, engineering judgment, and long-term technical growth.
-  </Card>
-  <Card title="Projects" icon="github" link="/projects/">
-    Public project notes and writeups around useful repositories.
-  </Card>
-</CardGrid>
-
-## Reading paths
-
-If you are here for production AI systems, start with [AI Infrastructure](/ai-infrastructure/) and [Inference Systems](/inference-systems/). If you are reading protocol behavior, start with [Protocols](/protocols/). If you are interested in coding agents and repeatable developer workflows, start with [Agent Infrastructure](/agents/).
-
-Posts are chronological and useful for following the work over time. Docs pages are the maintained version of ideas that still matter.
-
-## Operating rules
-
-- Write in Markdown or MDX.
-- Keep each page focused on one engineering question.
-- Prefer concrete observations, examples, and references over broad summaries.
-- Retire weak content instead of carrying an old archive forever.
-- Keep private or historical material out of the public surface unless it has been rewritten for readers.
-- Turn small observations into reusable systems over time.
-
-## Links
-
-- [Posts](/posts/)
-- [Archive](/archive/)
-- [Tags](/tags/)
-- [RSS](/rss.xml)
-- [GitHub](https://github.com/aporix)
+[Posts](/posts/) · [Question index](/notes/writing-backlog/) · [About and collaboration](/about/) · [RSS](/rss.xml)

@@ -5,7 +5,7 @@ description: Kafka request/response API、partition metadata、batching 和线�
 
 这篇笔记整理 Kafka 0.8 以后使用的 TCP 二进制协议。
 
-Kafka 协议是 request/response 模型。客户端主动建立 socket 连接，写入请求消息，再读取对应响应。协议本身没有显式连接握手。
+Kafka 协议是 request/response 模型。客户端主动建立 socket 连接，写入请求消息，再读取对应响应。这里省略 TLS、SASL 和 API 版本协商。下文使用早期客户端常见的 leader 读写路径。
 
 ## 核心 Client API
 
@@ -36,7 +36,7 @@ Kafka 使用 TCP 上的二进制协议。客户端通常保持长连接，以摊
 
 Topic 被拆成 partition，每个 partition 有 leader broker。
 
-客户端发送 produce/fetch 请求前，必须知道目标 partition 的 leader。典型流程：
+客户端发送 produce/fetch 请求前，通常先查目标 partition 的 leader。典型流程：
 
 1. 从初始 broker 列表中连接一个可用 broker。
 2. 拉取 cluster metadata。
@@ -59,3 +59,90 @@ Kafka 的协议演进基于 API version。每个请求包含：
 - client ID
 
 `CorrelationId` 会在响应中原样返回，用于客户端匹配请求和响应。
+
+## 请求与响应结构（历史示意）
+
+```text
+RequestOrResponse => Size (RequestMessage | ResponseMessage)
+  Size => int32
+```
+
+```text
+RequestMessage => ApiKey ApiVersion CorrelationId ClientId RequestMessage
+  ApiKey => int16
+  ApiVersion => int16
+  CorrelationId => int32
+  ClientId => string
+  RequestMessage => MetadataRequest | ProduceRequest | FetchRequest | OffsetRequest | OffsetCommitRequest | OffsetFetchRequest
+```
+
+```text
+Response => CorrelationId ResponseMessage
+  CorrelationId => int32
+  ResponseMessage => MetadataResponse | ProduceResponse | FetchResponse | OffsetResponse | OffsetCommitResponse | OffsetFetchResponse
+```
+
+## 消息与记录批次（历史示意）
+
+```text
+MessageSet => [Offset MessageSize Message]
+  Offset => int64
+  MessageSize => int32
+```
+
+```text
+RecordBatch =>
+  FirstOffset => int64
+  Length => int32
+  PartitionLeaderEpoch => int32
+  Magic => int8
+  CRC => int32
+  Attributes => int16
+  LastOffsetDelta => int32
+  FirstTimestamp => int64
+  MaxTimestamp => int64
+  ProducerId => int64
+  ProducerEpoch => int16
+  FirstSequence => int32
+  Records => [Record]
+
+Record =>
+  Length => varint
+  Attributes => int8
+  TimestampDelta => varint
+  OffsetDelta => varint
+  KeyLen => varint
+  Key => data
+  ValueLen => varint
+  Value => data
+  Headers => [Header]
+```
+
+## 元数据请求（历史示意）
+
+```text
+TopicMetadataRequest => [TopicName]
+  TopicName => string
+```
+
+```text
+MetadataResponse => [Broker][TopicMetadata]
+  Broker => NodeId Host Port
+    NodeId => int32
+    Host => string
+    Port => int32
+  TopicMetadata => TopicErrorCode TopicName [PartitionMetadata]
+    TopicErrorCode => int16
+  PartitionMetadata => PartitionErrorCode PartitionId Leader Replicas Isr
+    PartitionErrorCode => int16
+    PartitionId => int32
+    Leader => int32
+    Replicas => [int32]
+    Isr => [int32]
+```
+
+## 用版本核对抓包
+
+上面的简化结构用于理解字段层次。先按 API key 和实际协商的版本查请求与响应结构，再对照分区、错误码和 offset。以 Produce 为例，`acks=0` 时不会收到常规响应，不能把无响应直接当作超时。`CorrelationId` 关联请求与响应，跨连接重试仍需独立的业务标识。
+
+[Apache Kafka 4.1 协议表](https://kafka.apache.org/41/design/protocol/)

@@ -1,0 +1,20 @@
+---
+title: Replay lab · Two alarms
+description: Change callback order and inspect writes and resource lifetimes.
+---
+
+import Replay from "../../../components/Replay.astro";
+
+Take the [voice correction](/posts/2026-12-30-01-voice-commit/) one step further. Seven was confirmed but the write is pending. The user changes it to eight and confirms again. Our rule revokes the earlier confirmation for the pending write.
+
+W1 checks the weather. A1 and A2 prepare alarms for seven and eight. Disable the revision check and swap the completion order.
+
+<Replay />
+
+## Watch row four and the final two rows
+
+A1 still holds a resource on row four. Only A2 can commit. With the check enabled, either order should produce a single alarm. Disable it and finish A1 first. The last write still says eight. Checking only the last value misses the bug.
+
+This synthetic example serializes the check and write, with one resource per worker. A real device may have written the alarm already or lost the receipt. That calls for a lookup or compensation. This demo never touches a device.
+
+[Source](https://github.com/aporix/aporix.github.io/blob/master/src/lib/replay.mjs) · [Four tests](https://github.com/aporix/aporix.github.io/blob/master/tests/replay.test.mjs) · [Buffer lifetimes](/posts/2026-12-30-02-cancellation/)

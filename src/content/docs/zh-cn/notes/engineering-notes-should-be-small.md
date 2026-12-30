@@ -31,3 +31,5 @@ description: 为什么小笔记比等待完美长文更有价值。
 五篇关于推理行为的笔记，可以变成一篇 inference systems 长文。三篇关于 Agent permission 的笔记，可以变成 Agent sandbox 设计。
 
 Aporix 应该靠积累生长，而不是靠压力生产内容。
+
+把“语音系统调试”缩到[每个分块边界丢了多少采样点](/zh-cn/projects/code2wav/)，就能写下预测、固定输入、复查结果。标题越具体，下一位读者越容易知道该带什么证据来讨论。

@@ -15,16 +15,7 @@ description: 可以逐步生长成系统的小观察和聚焦解释。
 - [模型服务不只是 API](./model-serving-is-not-just-an-api/)
 - [为什么 Agent Sandbox 重要](./why-agent-sandbox-matters/)
 - [工程笔记应该小](./engineering-notes-should-be-small/)
-- [写作 Backlog](./writing-backlog/)
+- [问题索引](./writing-backlog/)
 
-## 笔记形状
 
-一篇好的小笔记通常有：
-
-- 一个问题
-- 一个上下文
-- 一个观察
-- 一个模型
-- 一个结论
-
-这就够了。
+[查看文章归档](/zh-cn/archive/) · [按标签浏览](/zh-cn/tags/)

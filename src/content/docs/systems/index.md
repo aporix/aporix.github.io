@@ -1,19 +1,12 @@
 ---
-title: Systems
-description: Notes on systems programming, runtime behavior, and build tools.
+title: "Systems programming"
+description: "Read code through execution order, object lifetime and measurement."
 ---
 
-This section collects implementation-level notes.
+For an asynchronous module I list owners and borrowers separately. Then I delay the slowest callback and ask whether its owner can disappear first.
 
-Good topics:
+- [C++20 scheduler](/systems/cpp-coroutines/) · Deliver messages out of order and inspect the resume queue.
+- [Buffer lifetime](/posts/2026-12-30-02-cancellation/) · Let old work finish late and check for premature reuse.
+- [Performance tuning](/systems/performance-tuning/) · Compare memory and scheduling costs under equivalent behavior.
 
-- C/C++ runtime behavior
-- Go service internals
-- coroutine and async models
-- CMake and build systems
-- profiling and performance tradeoffs
-
-## Starter notes
-
-- [C++20 Coroutine Message Scheduler](./cpp-coroutines/)
-- [Performance Tuning Notes](./performance-tuning/)
+Try a queue of capacity one. Draw the wakeups when a full queue, a paused consumer and a cancellation coincide. Which waiter can get the system moving again?

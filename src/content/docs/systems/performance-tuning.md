@@ -3,7 +3,7 @@ title: Performance Tuning Notes
 description: A cleaned-up starting page for performance tuning topics.
 ---
 
-This note is adapted from the old blog archive. The original page was a checklist for performance tuning topics.
+The cycle counts below illustrate rough orders of magnitude. Measure on the target machine.
 
 ## Infrastructure tuning
 
@@ -47,16 +47,8 @@ Linux provides `sched_setaffinity` for CPU affinity. If multiple threads are doi
 
 `perf` also exposes a `cpu-migrations` event that helps observe how often a process moves across CPU cores.
 
-## Topics to expand
+## Run a controlled comparison
 
-- memory pools
-- indexes
-- zero-copy I/O
-- coroutine scheduling
-- lock contention
-- network-layer tuning
-- encoding and decoding overhead
+Fix data size, compiler flags, threads and input order. Check output equality before comparing sequential and strided access. Repeat with a cache-sized working set and a much larger one. Warm up, repeat and retain timing distributions and cache misses.
 
-## Reference
-
-- 系统调优必知必会
+For affinity, change placement alone. Record migrations, throughput and tail latency. Fewer migrations may still leave a longer queue.

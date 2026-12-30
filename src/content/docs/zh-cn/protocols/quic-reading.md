@@ -1,19 +1,19 @@
 ---
-title: QUIC 阅读笔记
-description: QUIC 协议和源码阅读笔记的整理入口。
+title: "QUIC · 迟到的数据还有用吗？"
+description: "给实时音频和控制消息选传输方式时，我会先画出播放截止时间。"
 ---
 
-旧 QUIC 阅读材料仍然有历史价值，但后续应该整理成更短、更可搜索的解释。
+假设第 10 帧丢了，第 11、12 帧已经到达。播放器再等 20 毫秒就得决定是否跳过。这里的 20 毫秒是演算条件。
 
-## 有用链接
+## 同一条流，还是独立数据报？
 
-- [QUIC draft 中文笔记](https://quic.readthedocs.io/zh/latest/)
-- [QUIC loss recovery 笔记](https://quic-lr-draft-zh.rtfd.io)
+- 同一条可靠流保证字节有序。缺口补齐前，应用无法顺序读取后面的字节。将控制放到独立的流上，可以隔离这处有序交付等待。连接的拥塞预算仍然共享。
+- 双方协商支持 QUIC DATAGRAM 时，数据报丢失不会触发传输层重传。应用要自行处理乱序、缺帧、过期与解码依赖。它仍受拥塞控制约束。
 
-## 后续方向
+我会把需要确认的会话配置放在可靠流上。对于过期就失去价值、且接收端能做丢帧处理的媒体，再评估数据报。若任务是完整转写一段录音，迟到的声音依然有价值，选择就会变化。
 
-- QUIC 连接建立
-- stream 与 flow control
-- loss recovery
-- congestion control
-- HTTP/3 与 QUIC 的关系
+## 怎么比较
+
+固定输入和丢包轨迹，对照首段可播放时间、截止前可用的帧比例、最长连续缺口和控制响应尾延迟。把可靠流上的延迟恢复与数据报上的直接损失放到同一条播放时间线上。
+
+协议依据见 [RFC 9000 `2](https://www.rfc-editor.org/rfc/rfc9000.html#section-2) 与 [RFC 9221 `5](https://www.rfc-editor.org/rfc/rfc9221.html#section-5)。历史阅读材料包括 [QUIC 草案中文笔记](https://quic.readthedocs.io/zh/latest/) 和[丢包恢复草案](https://quic-lr-draft-zh.rtfd.io)，具体行为以正式规范和协商结果为准。

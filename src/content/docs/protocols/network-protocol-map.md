@@ -1,26 +1,21 @@
 ---
-title: Network Protocol Map
-description: A compact index for web and transport protocol study.
+title: "Protocol map · Can a retry change order?"
+description: "A reconnect can invalidate reasoning based on order within one connection."
 ---
 
-This page comes from the old blog archive and now serves as a protocol reading index.
+A client sends A and loses the connection. On a fresh connection it sends B and then retries A. The server may already have executed A, or it may see only B followed by the retry.
 
-The original scope was broad: HTTP, WebSocket, HTTP/2, HTTP/3, TLS/SSL, TCP/IP, and related web protocol behavior.
+| Layer | Keep | Still unknown |
+| --- | --- | --- |
+| TCP, TLS | Connection and close times | Did the application commit? |
+| HTTP/2, HTTP/3 | Connection, stream, status | Which stream changed state first? |
+| WebSocket, RPC | Session, message, attempt | Did the last action before reconnect succeed? |
+| Application | Operation ID, expected version, receipt | Are downstream effects still pending? |
 
-## Reading map
+## Two operations, two rules
 
-- HTTP request/response model
-- WebSocket upgrade and persistent message flow
-- HTTP/2 multiplexing and stream behavior
-- HTTP/3 and QUIC transport changes
-- TLS handshake, certificates, and encrypted transport
-- TCP connection lifecycle, congestion, retransmission, and buffering
+“Set it to eight” can carry an expected version checked atomically by the receiver. “Add ten minutes” also needs duplicate detection for that increment. Persist the deduplication record with the local change and specify a retention window.
 
-## Future direction
+Let the first commit succeed, drop its reply and reconnect. Simulating only a failed send misses this interval.
 
-Turn each protocol into a short note:
-
-- what problem the protocol solves
-- what the wire format looks like
-- what state machines are involved
-- what breaks in real deployments
+[QUIC delivery](/protocols/quic-reading/) · [Application commits](/posts/2026-12-30-01-voice-commit/)

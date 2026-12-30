@@ -2,7 +2,7 @@
 title: Site Rebuild Notes
 description: Why this site moved toward a documentation-first writing system with a small chronological notes layer.
 date: 2026-06-04
-tags: [writing, site]
+tags: [site, writing, i18n]
 ---
 
 The site is now split into two complementary surfaces.

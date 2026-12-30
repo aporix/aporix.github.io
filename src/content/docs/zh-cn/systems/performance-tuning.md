@@ -1,9 +1,9 @@
 ---
 title: 性能调优笔记
-description: 性能调优主题的整理入口。
+description: 用对照实验区分缓存、调度与排队开销。
 ---
 
-这篇页面作为性能调优主题的中文起点，后续可以逐步扩展为更系统的笔记。
+下列周期数仅说明量级。处理器型号、缓存层次和访问模式都会改变实测值。
 
 ## 基础设施调优
 
@@ -37,12 +37,8 @@ description: 性能调优主题的整理入口。
 
 Linux 的 `sched_setaffinity` 可以设置 CPU affinity。对于密集计算线程，减少核心迁移有助于保持 cache locality。
 
-## 待扩展主题
+## 把一次优化做成对照
 
-- memory pool
-- index
-- zero-copy I/O
-- coroutine scheduling
-- lock contention
-- network-layer tuning
-- encoding/decoding overhead
+固定数据量、编译参数、线程数和输入序列，先检查输出校验值，再比较逐行与跨行访问。分别运行能装入缓存和显著大于缓存的两种数据集。预热后重复多次，保留耗时分布和缓存未命中计数。
+
+若要测试绑核，单独改变亲和性并记录迁移数、吞吐和尾延迟。迁移减少而队列等待变长，就需要重新判断这项优化是否值得。

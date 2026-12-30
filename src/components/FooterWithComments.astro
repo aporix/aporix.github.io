@@ -4,7 +4,7 @@ import Comments from './Comments.astro';
 import MermaidRuntime from './MermaidRuntime.astro';
 
 const route = Astro.locals.starlightRoute;
-const pageId = route?.id ?? '';
+const pageId = (route?.id ?? '').replace(/^zh-cn(?:\/|$)/, '');
 const showComments = pageId !== '' && pageId !== 'writing-system';
 ---
 

@@ -36,7 +36,7 @@ export function filterPostsByLocale(posts: Post[], locale: Locale) {
 }
 
 export function sortPosts(posts: Post[]) {
-  return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || getPostSlug(a).localeCompare(getPostSlug(b)));
 }
 
 export function formatDate(date: Date, locale: Locale = defaultLocale) {

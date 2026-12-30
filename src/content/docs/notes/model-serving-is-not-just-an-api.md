@@ -55,3 +55,5 @@ Serving is not a function call. Serving is a control system.
 Model serving is a runtime control layer for model capability.
 
 It controls how model capability is accessed, scheduled, observed, constrained, and evolved. The endpoint is only the surface.
+
+In [the cancellation example](/posts/2026-12-30-02-cancellation/), a client has gone away while a device can still write. Timing the endpoint alone misses the moment capacity returns.

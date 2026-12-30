@@ -43,3 +43,5 @@ A good small note usually has:
 - one conclusion
 
 That is enough.
+
+Narrow “debugging speech” to [samples lost per boundary](/projects/code2wav/) and you can make a prediction, freeze the input and check the outcome. A precise title also tells a reader what evidence to bring.

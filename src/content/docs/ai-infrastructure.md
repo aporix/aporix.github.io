@@ -1,62 +1,27 @@
 ---
-title: AI Infrastructure
-description: Production AI systems, model gateways, observability, deployment, reliability, and platform control.
+title: "AI infrastructure"
+description: "Follow one retry through admission, routing, observability and cost."
 ---
 
-AI infrastructure is where model capability becomes production capability.
+A client retries a slow request. The second attempt returns quickly. Its log looks healthy, the user has waited a long time and the first attempt may still occupy the device.
 
-A model can be impressive in isolation, but production systems need more than a model. They need deployment, routing, observability, security, cost control, reliability, evaluation, rollback, and operational discipline.
+I want the platform to explain all three observations.
 
-## What AI Infrastructure Includes
+## Follow one operation
 
-AI infrastructure is not a single component. It is a stack of control layers around model capability.
+| Layer | Evidence | Decision |
+| --- | --- | --- |
+| Gateway | Operation ID, attempt ID, remaining time | Is there budget for a retry? |
+| Scheduler | Enqueue, start, first useful output | Did waiting consume the deadline? |
+| Executor | Stop request, last use, release | Is obsolete work still running? |
+| Application | Visible result and external receipt | Can the new result replace the old one? |
 
-Typical concerns include:
+Transport traces can reveal a reset or delay. To explain why two requests should create one alarm, the application must record which attempt superseded which. Share an operation ID across attempts and give every attempt its own ID. Raw audio and full prompts are usually unnecessary here.
 
-- model serving
-- model gateways
-- routing and load balancing
-- multi-tenant isolation
-- authentication and authorization
-- rate limiting and quota
-- observability
-- cost governance
-- prompt and response logging
-- evaluation and feedback
-- canary release
-- fallback and degradation
-- latency and SLA control
-- GPU scheduling
-- deployment and rollback
-- data governance
-- safety boundaries
+## A load test I would trust
 
-The model is only one part of the system. The infrastructure decides whether the model can be used safely, reliably, and economically.
+Replay identical arrivals with retries off and on, then mix in long jobs. Compare tail latency to useful output, timeout rate and total compute per successful operation by tenant. Include failed and cancelled work in the numerator. If the second attempt gets faster while the whole operation slows down, inspect the first attempts still in the queue.
 
-## Questions I Care About
+The application decides whether a retry is worthwhile. The platform enforces a total budget. Check the prior outcome before repeating a side effect.
 
-- What does a model gateway really control?
-- How should AI systems expose capability to applications?
-- How should teams manage multiple models with different costs and reliability profiles?
-- How should latency, quality, and cost be traded off?
-- How should AI calls be observed, evaluated, and debugged?
-- What belongs in the platform layer, and what belongs in the application layer?
-- How should production AI systems degrade when model calls fail?
-
-## Mental Model
-
-A useful AI infrastructure system should answer four questions:
-
-```text
-Who can use which model,
-under what constraints,
-with what visibility,
-and with what fallback behavior?
-```
-
-If a system cannot answer these questions, it is not yet production-grade infrastructure.
-
-## Notes
-
-- [What Is AI Infrastructure?](/notes/what-is-ai-infrastructure/)
-- [Model Serving Is Not Just an API](/notes/model-serving-is-not-just-an-api/)
+[Infrastructure responsibilities](/notes/what-is-ai-infrastructure/) · [Model serving](/notes/model-serving-is-not-just-an-api/) · [Inference](/inference-systems/)

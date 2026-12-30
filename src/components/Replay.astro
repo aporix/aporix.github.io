@@ -1,0 +1,56 @@
+---
+const zh = Astro.url.pathname.startsWith('/zh-cn/');
+const events = zh ? ['开始', '确认', '完成'] : ['Start', 'Confirm', 'Finish'];
+---
+<alarm-replay data-events={JSON.stringify(events)}>
+  <fieldset>
+    <legend>{zh ? '改变到达顺序和提交条件' : 'Change the order and commit rule'}</legend>
+    <label><input type="checkbox" name="order" /> {zh ? '让旧任务 A1 先完成' : 'Finish old task A1 first'}</label>
+    <label><input type="checkbox" name="guard" checked /> {zh ? '写入前检查当前版本' : 'Check the current revision before writing'}</label>
+  </fieldset>
+  <div class="trace">
+    <table>
+      <thead><tr>{(zh ? ['事件','当前版本','占用资源','天气','已写入闹钟'] : ['Event','Current','Live workers','Weather','Alarms written']).map(s => <th>{s}</th>)}</tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <output aria-live="polite"></output>
+  <noscript>{zh ? '请启用 JavaScript 运行实验。' : 'Enable JavaScript to run the experiment.'}</noscript>
+</alarm-replay>
+<script>
+  import { replay } from '../lib/replay.mjs';
+  class AlarmReplay extends HTMLElement {
+    connectedCallback() {
+      const labels = JSON.parse(this.dataset.events!);
+      const zh = this.closest('[lang]')?.getAttribute('lang')?.startsWith('zh');
+      const draw = () => {
+        const states = replay(this.querySelector<HTMLInputElement>('[name=order]')!.checked,
+          this.querySelector<HTMLInputElement>('[name=guard]')!.checked);
+        const body = this.querySelector('tbody')!;
+        body.replaceChildren();
+        for (const s of states) {
+          const row = body.insertRow();
+          const action = labels[['start', 'confirm', 'finish'].indexOf(s.event)];
+          const cells = [action + ' ' + s.task, s.current, s.live.join(', '),
+            s.forecast ? (zh ? '可见' : 'Shown') : '', s.alarms.join(', ')];
+          for (const value of cells) row.insertCell().textContent = value || '—';
+        }
+        const bad = states.at(-1)!.alarms.includes('07:00');
+        this.querySelector('output')!.textContent = bad
+          ? (zh ? '错误：七点也写入了。最后一行有两个闹钟。' : 'Failure. Seven was also written. There are two alarms.')
+          : (zh ? '只写入了八点。天气查询正常完成，所有资源均已归还。' : 'Only eight was written. Weather completed and all resources were released.');
+      };
+      this.onchange = draw;
+      draw();
+    }
+  }
+  if (!customElements.get('alarm-replay')) customElements.define('alarm-replay', AlarmReplay);
+</script>
+<style>
+  alarm-replay, label { display: block; }
+  fieldset { border: 1px solid var(--sl-color-gray-5); padding: 1rem; }
+  label { cursor: pointer; margin: .4rem 0; }
+  .trace { overflow-x: auto; }
+  table { white-space: nowrap; font-size: .9rem; }
+  output { display: block; border-inline-start: .2rem solid var(--sl-color-text-accent); padding-inline-start: 1rem; font-weight: 600; }
+</style>

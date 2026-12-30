@@ -15,16 +15,7 @@ A note should preserve one useful observation, question, model, or trade-off. It
 - [Model Serving Is Not Just an API](./model-serving-is-not-just-an-api/)
 - [Why Agent Sandbox Matters](./why-agent-sandbox-matters/)
 - [Engineering Notes Should Be Small](./engineering-notes-should-be-small/)
-- [Writing Backlog](./writing-backlog/)
+- [Question index](./writing-backlog/)
 
-## Note Shape
 
-A good small note usually has:
-
-- one question
-- one context
-- one observation
-- one model
-- one conclusion
-
-That is enough.
+[Archive](/archive/) · [Browse by tag](/tags/)

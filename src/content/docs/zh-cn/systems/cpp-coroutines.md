@@ -1,41 +1,29 @@
 ---
-title: C++20 协程消息调度器
-description: 一个使用 C++20 协程实现轻量消息驱动调度的概要。
+title: "C++20 协程消息调度器"
+description: "先送 B，再送 A。消息已经到了，等待它的协程为什么还没有打印？"
 ---
 
-这篇笔记来自旧内容整理，中文版本先保留核心模型，后续再展开代码细节。
+这个[完整的单文件示例](https://github.com/aporix/aporix.github.io/blob/master/examples/scheduler.cpp)用一个线程、一张消息表、一张等待表和一个恢复队列。A 等 A，B 先等 A 再等 B，C 先等 B 再等 C。每个键只投递一次。
 
-## 目标
-
-构建一个轻量的消息驱动异步调度器：
-
-- 协程可以用 `co_await` 等待某个消息 key。
-- 消息到达后恢复等待该 key 的协程。
-- 消息可以乱序到达。
-- 使用队列调度恢复动作，避免嵌套 `resume()`。
-- 每个线程拥有自己的 `CoroutineContext`。
-- 异常通过 `std::exception_ptr` 捕获。
-- 历史消息需要显式清理。
-
-## 核心模型
-
-```mermaid
-flowchart LR
-  Coroutine["协程"] --> Awaiter["Awaiter"]
-  Awaiter --> Context["CoroutineContext"]
-  Context --> Waiters["等待表"]
-  Context --> Messages["已到达消息"]
-  Context --> Queue["恢复队列"]
-  Queue --> Coroutine
+```sh
+g++ -std=c++20 -Wall -Wextra examples/scheduler.cpp -o /tmp/scheduler
+/tmp/scheduler
 ```
 
-## 关键判断
+## 先猜一下输出
 
-这个例子的价值不在于成为生产运行时，而是说明一个形状：
+| 投递 | 这一步发生什么 | 打印 |
+| --- | --- | --- |
+| B | C 被唤醒，转去等 C。B 还在等 A | 无 |
+| A | A 和 B 按登记顺序恢复。B 发现消息 B 已在表里 | A、B |
+| C | C 完成第二次等待 | C |
 
-- 异步依赖可以表达为 awaiter。
-- 挂起的 coroutine handle 可以按 key 存储。
-- 恢复动作进入队列，避免深层递归恢复。
-- 上下文所有权必须清晰。
+## 三个调用的分工
 
-英文详细版见同名英文页面。
+`await_ready` 查消息表，`await_suspend` 把句柄登记到等待表，`await_resume` 读取消息。消息到达时只入队，由外层循环统一调用 `run_tasks()`。这样恢复中的协程即使投递新消息，也不用递归进入下一次恢复。
+
+## 一个刻意保留的限制
+
+`Task` 独占协程帧，等待表和队列只是借用句柄。示例让三个 Task 活到队列排空、等待结束。不能直接加一个超时分支销毁挂起的任务，队列里可能仍有指向该帧的句柄。
+
+如果允许取消，得先从等待表撤销登记，并让已经入队的恢复动作失效。若允许同一键覆盖，还需定义等待者读到哪个版本。可以对照[取消与资源回收](/zh-cn/posts/2026-12-30-02-cancellation/)。

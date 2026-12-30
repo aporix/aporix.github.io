@@ -80,6 +80,7 @@ export function getAlternateLocale(locale: Locale): Locale {
   return locale === 'zh-cn' ? 'en' : 'zh-cn';
 }
 
-export function getAlternateHref(locale: Locale) {
-  return getLocaleConfig(getAlternateLocale(locale)).homePath;
+export function getAlternateHref(locale: Locale, pathname: string) {
+  const path = pathname.slice(getLocaleConfig(locale).base.length);
+  return getLocaleConfig(getAlternateLocale(locale)).base + path;
 }

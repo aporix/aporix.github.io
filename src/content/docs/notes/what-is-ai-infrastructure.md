@@ -46,3 +46,5 @@ and with what fallback behavior?
 The application expresses intent. The infrastructure controls access, execution, observation, and failure behavior. The model provides capability.
 
 Production systems need governed capability.
+
+Test the definition with [one retry](/ai-infrastructure/). A user action consumed two attempts. Can the gateway account for both under the same operation?

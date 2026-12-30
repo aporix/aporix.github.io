@@ -1,74 +1,43 @@
 # Aporix
 
-Public engineering notebook for [aporix](https://github.com/aporix), built with Astro and Starlight.
+[简体中文](https://aporix.github.io/zh-cn/) · [English](https://aporix.github.io/) · [问题索引](https://aporix.github.io/zh-cn/notes/writing-backlog/)
 
-The site is the long-term public surface for AI infrastructure, inference systems, network protocol notes, and practical agent-infrastructure writing.
+A bilingual engineering notebook about real-time interaction, inference, network protocols and the cost of verifying software.
 
-## Public URLs
+## Start with evidence
 
-- English: <https://aporix.github.io/>
-- 简体中文: <https://aporix.github.io/zh-cn/>
-
-## Write
-
-Add durable documentation pages under `src/content/docs`.
-
-```text
-src/content/docs/systems/
-src/content/docs/protocols/
-src/content/docs/agents/
-src/content/docs/notes/
-src/content/docs/projects/
-src/content/docs/zh-cn/
-```
-
-Add chronological posts under `src/content/posts`. Use one directory per post so images and diagrams stay with the article.
-
-```md
-src/content/posts/example-post/index.md
-src/content/posts/zh-cn/example-post/index.md
-
----
-title: Example Post
-description: A one-line summary for lists and RSS.
-date: 2026-06-04
-tags: [systems, protocols]
----
-```
-
-Reference images with relative Markdown paths:
-
-```md
-![Architecture overview](./architecture.png)
-```
-
-Render diagrams with Mermaid code blocks:
-
-````md
-```mermaid
-flowchart LR
-  Idea --> Draft
-  Draft --> Publish
-```
-````
+| Question | Read | Verify |
+| --- | --- | --- |
+| Why did a stream lose audio? | [中文](https://aporix.github.io/zh-cn/projects/code2wav/) · [English](https://aporix.github.io/projects/code2wav/) | [Upstream patch](https://github.com/vllm-project/vllm-omni/pull/4706) |
+| Can a stale result create an alarm? | [中文](https://aporix.github.io/zh-cn/projects/replay/) · [English](https://aporix.github.io/projects/replay/) | [Replay tests](tests/replay.test.mjs) |
+| Who resumes a suspended coroutine? | [中文](https://aporix.github.io/zh-cn/systems/cpp-coroutines/) · [English](https://aporix.github.io/systems/cpp-coroutines/) | [C++20 example](examples/scheduler.cpp) |
 
 ## Run locally
 
+Use Node.js 22.12+ and the committed lockfile.
+
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-## Build
-
 ```sh
+npm test
 npm run build
+npm run preview
 ```
 
-## Public structure
+The build checks local links and paired routes, including tags. The replay uses no network calls or device access. To run the independent C++ example with a C++20 compiler, use the following commands.
 
-- Docs pages are maintained, evergreen notes.
-- Posts are chronological updates with tags, archive pages, and RSS.
-- English content lives at the root URL; Chinese content lives under `/zh-cn/`.
-- Images live beside the Markdown that references them.
-- Mermaid diagrams are supported in Markdown code blocks.
+```sh
+g++ -std=c++20 -Wall -Wextra examples/scheduler.cpp -o /tmp/scheduler
+/tmp/scheduler
+```
+
+## Publish a paired article
+
+- Keep maintained pages under `src/content/docs/`. Put dated articles in `src/content/posts/<slug>/index.md` with `title`, `description`, `date` and `tags`.
+- Mirror each path under the collection’s `zh-cn/` directory. Keep slugs, dates and tags aligned for language switching. English uses the site root.
+- Use relative paths for local images. Mermaid diagrams use fenced `mermaid` blocks.
+- Preserve published paths. Label measured results, synthetic cases and proposed experiments. Give a reproducible example or link to the upstream evidence.
+- A push to `master` builds and deploys GitHub Pages. Verify both languages and feeds before merging.

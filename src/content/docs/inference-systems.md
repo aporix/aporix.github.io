@@ -1,72 +1,22 @@
 ---
-title: Inference Systems
-description: Inference engines, scheduling, batching, KV cache, memory behavior, numerical consistency, and performance debugging.
+title: "Inference systems"
+description: "Three controlled comparisons for queuing, numerical drift and memory lifetime."
 ---
 
-Inference systems are where model architecture meets production constraints.
+When debugging serving I fix the input and decide what may vary. Three symptoms that look like a model change need very different evidence.
 
-A model defines capability. An inference system defines how that capability is delivered under latency, throughput, memory, correctness, and cost constraints.
+## Why did the first output slow down?
 
-## Why Inference Systems Matter
+Short requests are fast alone and slow beside long prefixes. Record arrival, compute start, first output, final output and release. Compare waiting time before compute time. Break down by length so a global average cannot hide the affected group.
 
-Inference is not just "run the model." In real systems, inference involves:
+## Why did identical inputs diverge?
 
-- request scheduling
-- batching
-- prefill and decode separation
-- KV cache management
-- GPU memory planning
-- parallelism strategy
-- streaming output
-- latency control
-- throughput optimization
-- numerical precision
-- model loading and warmup
-- request cancellation
-- fairness and admission control
-- observability
-- failure recovery
+Fix weights, tokenization, sampling and suffix tokens. Repeat an identical batch to measure baseline variation, then change batch size or neighbors. Locate the first numerical difference and record the gap between the top two candidates. A small perturbation can flip a near tie. After free generation diverges the inputs also differ.
 
-The same model can behave very differently under different runtime conditions.
+The [cross-precision KV experiment](/posts/2026-12-30-03-kv-precision/) separates serialization from producer arithmetic. The [audio case](/projects/code2wav/) removes upstream randomness entirely.
 
-## Questions I Care About
+## Why is memory still high?
 
-- How does batching affect latency, throughput, and numerical behavior?
-- What does the scheduler actually optimize?
-- How does KV cache shape memory pressure?
-- Why can bf16 inference produce different results under different batch sizes?
-- What is the right trade-off between eager execution and optimized kernels?
-- How should streaming inference be structured?
-- How should correctness be tested in inference systems?
-- How should production systems handle long-tail latency?
+Track referenced blocks, free reusable blocks and the allocator’s total separately. Admit another identical batch. If the blocks return and the next batch reuses them, a high total alone is weak evidence of a leak. If free capacity keeps shrinking, inspect cancellation, shared prefix references and the last device access.
 
-## Mental Model
-
-An inference system is a resource allocation system.
-
-It continuously decides:
-
-```text
-Which request should use which compute resource,
-at what time,
-with what memory state,
-under what latency and correctness constraints?
-```
-
-The model is the workload. The inference engine is the operating system around that workload.
-
-## Key Concepts
-
-- prefill
-- decode
-- KV cache
-- continuous batching
-- dynamic batching
-- scheduler
-- tensor parallelism
-- memory fragmentation
-- bf16 / fp16 / fp32
-- CUDA graph
-- streaming response
-- throughput
-- tail latency
+[Cancellation](/posts/2026-12-30-02-cancellation/) · [Retry costs](/ai-infrastructure/)

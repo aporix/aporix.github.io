@@ -3,7 +3,7 @@ title: Aporix
 description: AI 基础设施、推理系统、协议和 Agent 原生软件的公开工程知识库。
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { LinkCard } from '@astrojs/starlight/components';
 
 我是一个对复杂系统和智能本质保持长期好奇的人。
 
@@ -17,81 +17,21 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
 愿与彼此欣赏、独立思考、信守承诺的人，共同探索真正值得解决的问题，共担风险，共享成果，创造经得起时间考验的作品。
 
-## 关于本站
+## 从一个问题开始
 
-Aporix 是一个公开工程知识库，长期维护 AI 基础设施、推理系统、网络协议和 Agent 原生软件相关的笔记与文章。
+做实时系统时，我经常遇到同一个难题。系统必须在信息还不完整时开始工作，又得在信息改变后，知道哪些结果仍然可信。
 
-**把困惑沉淀为系统。**
+1. [全双工语音里，什么时候该提交状态？](/zh-cn/posts/2026-12-30-01-voice-commit/) 用户把七点改成八点，为什么查天气的任务可以继续？
+2. [请求取消了，什么时候才能回收资源？](/zh-cn/posts/2026-12-30-02-cancellation/) 回调已经拦住，下一段声音为什么还会坏？
+3. [权重量化了，能用原模型预先算好 KV 吗？](/zh-cn/posts/2026-12-30-03-kv-precision/) 两份缓存格式相同，计算结果就能互换吗？
 
-工程经常从困惑开始：不稳定的问题、不清晰的边界、还没有被结构化的矛盾。Aporix 用来把这些困惑沉淀成可复用的模型、笔记、图和项目。
+## 可以验证的工作
 
-## 从这里开始
+<LinkCard title="每个分块边界少了 555 个采样点" description="我在 vLLM-Omni 里定位流式音频缺口的过程、修复和回归测试。" href="/zh-cn/projects/code2wav/" />
+<LinkCard title="回放实验 · 两个闹钟" description="改一次事件顺序，看看确认、写入和回收各发生在什么时候。" href="/zh-cn/projects/replay/" />
 
-<CardGrid>
-  <Card title="近期文章" icon="open-book" link="/zh-cn/posts/">
-    按时间倒序排列的技术文章、笔记和阶段性记录。
-  </Card>
-  <Card title="写作系统" icon="pencil" link="/zh-cn/writing-system/">
-    这个站点如何组织长期技术写作。
-  </Card>
-  <Card title="什么是 AI 基础设施" icon="seti:config" link="/zh-cn/notes/what-is-ai-infrastructure/">
-    关于生产 AI 能力控制层的工作定义。
-  </Card>
-  <Card title="模型服务不只是 API" icon="setting" link="/zh-cn/notes/model-serving-is-not-just-an-api/">
-    为什么 serving 是运行时控制问题，而不只是一个 endpoint。
-  </Card>
-  <Card title="本地 Agent 工作模型" icon="rocket" link="/zh-cn/agents/local-agent-operating-model/">
-    使用编码 Agent 时如何保持工程控制权。
-  </Card>
-  <Card title="网络协议" icon="seti:json" link="/zh-cn/protocols/">
-    QUIC、Kafka、RPC、代理行为和传输层阅读笔记。
-  </Card>
-</CardGrid>
+## 继续阅读
 
-## 内容分区
+[推理系统](/zh-cn/inference-systems/) · [AI 基础设施](/zh-cn/ai-infrastructure/) · [系统编程](/zh-cn/systems/) · [网络协议](/zh-cn/protocols/) · [Agent 工程](/zh-cn/agents/)
 
-<CardGrid>
-  <Card title="AI 基础设施" icon="seti:config" link="/zh-cn/ai-infrastructure/">
-    模型网关、可观测性、部署、可靠性、成本治理和平台控制。
-  </Card>
-  <Card title="推理系统" icon="setting" link="/zh-cn/inference-systems/">
-    调度、batching、KV cache、运行时行为、GPU memory、正确性和性能调试。
-  </Card>
-  <Card title="系统编程" icon="setting" link="/zh-cn/systems/">
-    C/C++、Go、运行时行为、构建系统、协程模型和性能笔记。
-  </Card>
-  <Card title="网络协议" icon="seti:json" link="/zh-cn/protocols/">
-    协议阅读、线格式、连接生命周期、代理行为和传输层细节。
-  </Card>
-  <Card title="Agent 基础设施" icon="rocket" link="/zh-cn/agents/">
-    本地自动化、编码 Agent、工具编排和可复用开发流程。
-  </Card>
-  <Card title="项目" icon="github" link="/zh-cn/projects/">
-    只展示有清晰上下文、可以对外阅读的公开项目说明。
-  </Card>
-  <Card title="工程哲学" icon="pencil" link="/zh-cn/engineering-philosophy/">
-    系统思维、杠杆、抽象、工程判断和长期技术成长。
-  </Card>
-</CardGrid>
-
-## 阅读路径
-
-关注生产 AI 系统，从 [AI 基础设施](/zh-cn/ai-infrastructure/) 和 [推理系统](/zh-cn/inference-systems/) 开始。关注协议行为，从[网络协议](/zh-cn/protocols/)开始。关注编码 Agent 和开发工作流，从[Agent 基础设施](/zh-cn/agents/)开始。
-
-时间流文章适合跟踪过程；知识库页面是仍然值得维护的版本。
-
-## 维护规则
-
-- 每个页面回答一个具体工程问题。
-- 优先保留可复用观察、例子和判断。
-- 私有或历史材料不进入公开页面，除非已经重写成面向读者的内容。
-- 旧内容如果没有维护价值，就归档或移除。
-- 把小观察持续沉淀成可复用系统。
-
-## 链接
-
-- [文章](/zh-cn/posts/)
-- [归档](/zh-cn/archive/)
-- [标签](/zh-cn/tags/)
-- [RSS](/zh-cn/rss.xml)
-- [GitHub](https://github.com/aporix)
+[文章](/zh-cn/posts/) · [问题索引](/zh-cn/notes/writing-backlog/) · [关于与合作](/zh-cn/about/) · [RSS](/zh-cn/rss.xml)

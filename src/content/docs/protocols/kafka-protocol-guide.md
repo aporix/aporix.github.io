@@ -5,11 +5,11 @@ description: Notes on Kafka request/response APIs, partition metadata, batching,
 
 This note is adapted from the old blog archive. It summarizes the Kafka protocol used by Kafka 0.8 and later.
 
-The Kafka protocol is a TCP-based binary protocol. APIs are defined as request/response pairs. Clients initiate socket connections, write request messages, and read corresponding responses. There is no explicit connection handshake.
+The Kafka protocol is a TCP-based binary protocol. APIs are defined as request/response pairs. Clients initiate socket connections, write request messages, and read corresponding responses. This historical sketch omits TLS, SASL and API version negotiation. It follows the common leader-based read and write path.
 
 ## Core client APIs
 
-Kafka has six core client request APIs:
+Six early client APIs illustrate the flow:
 
 1. `Metadata`: describes available brokers, host/port information, partitions, and partition leaders.
 2. `Produce`: sends messages to brokers.
@@ -45,7 +45,7 @@ The server has a configurable maximum request size. Oversized requests can cause
 
 Kafka is a partitioned system. Topics are divided into partitions, and each partition is replicated according to the replication factor.
 
-Clients control message partitioning. To produce or fetch data, the client must know the target partition and send the request to the broker that currently leads that partition.
+Clients control message partitioning. To produce or fetch data, the client typically looks up the target partition and sends the request to the broker that currently leads that partition.
 
 To discover this, clients issue metadata requests. Any broker can answer metadata requests, returning:
 
@@ -87,6 +87,10 @@ Kafka protocol evolution is API-version based. Each request contains:
 - client ID
 
 Servers reject unsupported request versions and respond using the version format requested by the client. This lets new server features roll out before clients are upgraded.
+
+## Check the version first
+
+The layouts below are historical sketches. Look up the actual API key and negotiated version in the [Kafka 4.1 protocol tables](https://kafka.apache.org/41/design/protocol/). A Produce request with `acks=0` expects no ordinary response. Correlation IDs pair requests and replies within a connection. Use a separate operation ID across retries.
 
 ## Basic protocol types
 

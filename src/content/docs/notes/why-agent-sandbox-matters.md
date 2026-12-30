@@ -59,3 +59,5 @@ model capability
 ```
 
 Most agent failures are not only model failures. They are boundary failures.
+
+Suppose an agent may edit one page. Provide a disposable workspace and mock writes. Request an out-of-scope change, check the refusal and independently verify that the target stayed unchanged. See [testing an evaluator](/agents/).

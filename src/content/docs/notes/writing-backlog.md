@@ -1,58 +1,31 @@
 ---
-title: Writing Backlog
-description: Candidate topics for Aporix.
+sidebar:
+  hidden: true
+title: "Question index"
+description: "Find an engineering test by the symptom it investigates."
 ---
 
-This page collects candidate topics for Aporix.
+## Can a correct final value hide a failure?
 
-A topic should become a note when there is a concrete question, observation, or reusable model.
+- [Voice corrections](/posts/2026-12-30-01-voice-commit/) · Turn independent tasks into conditional ones.
+- [Two alarms](/projects/replay/) · Let a stale write through on purpose.
+- [Agent verification](/agents/) · Challenge the evaluator with a known failure.
+- [Tool permissions](/notes/why-agent-sandbox-matters/) · Check authority separately from results.
 
-## AI Infrastructure
+## What should we check before claiming a speedup?
 
-- What Is AI Infrastructure?
-- Model Serving Is Not Just an API
-- Why Model Gateways Matter
-- AI Observability Is Not Just Logs
-- Cost Governance in Production AI Systems
-- Multi-Tenant Model Serving
+- [Streaming audio](/projects/code2wav/) · Fix the input and count samples lost per boundary.
+- [Cache reuse](/posts/2026-12-30-03-kv-precision/) · Separate producer arithmetic from storage format.
+- [Model serving](/ai-infrastructure/) · Account for queues, retries and cancellations.
+- [Performance tuning](/systems/performance-tuning/) · Repeat under identical load.
 
-## Inference Systems
+## Who still holds the state?
 
-- What Is an Inference System?
-- Model Serving Is a Scheduling Problem
-- KV Cache as Runtime State
-- Batch Size Can Change Inference Results
-- Latency, Throughput, and Cost Are a Triangle
-- Numerical Consistency in Production Inference
+- [Cancellation](/posts/2026-12-30-02-cancellation/) · Locate the final memory access.
+- [Coroutines](/systems/cpp-coroutines/) · Find the owner of a waiting handle.
+- [QUIC](/protocols/quic-reading/) · Decide which data can expire.
+- [Kafka](/protocols/kafka-protocol-guide/) · Track partitions and progress by request version.
 
-## Protocols & Distributed Systems
+## Still open
 
-- Kafka Metadata Request as a Bootstrap Primitive
-- Consumer Offset Is a Recovery Contract
-- Timeout Propagation in RPC Systems
-- Why Backpressure Is a System Boundary
-- Retry Is a Distributed Systems Decision
-
-## Agent Infrastructure
-
-- Why Agent Sandbox Matters
-- Tool Permission Before Agent Autonomy
-- Code Agent Workflow for Real Repositories
-- Human-in-the-Loop Is a Control Plane
-- Agents Need Rollback
-
-## Systems Engineering
-
-- Why State Machines Make Systems Easier to Debug
-- Testing Is a Contract, Not a Ritual
-- CI Failures as System Signals
-- Hidden State Is the Enemy of Debuggability
-- Reliability Is a Product Feature
-
-## Engineering Philosophy
-
-- Turn Confusion into Systems
-- Infrastructure as Leverage
-- Technical Taste and Engineering Judgment
-- Why Abstractions Need Exit Doors
-- Public Notes as Long-Term Assets
+With a fixed compute budget, when does speculative work cost more queue time than it saves? I would replay the same inputs with increasing correction rates, tracking useful response latency and work after cancellation.
