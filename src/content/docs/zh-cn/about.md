@@ -1,8 +1,9 @@
 ---
 title: "关于与合作"
 description: "我长期关心的问题，以及我希望怎样和人一起工作。"
+template: splash
+tableOfContents: false
 ---
-
 
 我的工作从网络协议、异步调度延伸到流式语音、模型推理和 Agent。反复吸引我的是同一个问题。**系统可以越来越复杂，理解、修改和验证一次变化的成本，能不能保持有限？**
 
@@ -16,4 +17,6 @@ description: "我长期关心的问题，以及我希望怎样和人一起工作
 
 我希望信任能经得起一次意见相左、一次实验失败，以及一次真正需要分配成果的时刻。
 
-可以从[公开项目](/zh-cn/projects/)挑一个问题，在文章下评论，或到[本站的 GitHub Issues](https://github.com/aporix/aporix.github.io/issues) 留下复现步骤。请只贴可以公开的材料。
+如果你也在琢磨这个问题，欢迎在 [GitHub Issues](https://github.com/aporix/aporix.github.io/issues) 里聊聊。请只分享可以公开的内容。
+
+[首页](/zh-cn/) · [English](/about/)

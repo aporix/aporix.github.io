@@ -1,15 +1,6 @@
 # Aporix
 
-[简体中文](https://aporix.github.io/zh-cn/) · [English](https://aporix.github.io/) · [待解问题](https://aporix.github.io/zh-cn/notes/writing-backlog/)
-
-I write in Chinese and English about speech, inference and the systems I build.
-
-## Examples
-
-| Question | Read | Verify |
-| --- | --- | --- |
-| Can a stale result create an alarm? | [中文](https://aporix.github.io/zh-cn/projects/replay/) · [English](https://aporix.github.io/projects/replay/) | [Replay tests](tests/replay.test.mjs) |
-| Who resumes a suspended coroutine? | [中文](https://aporix.github.io/zh-cn/systems/cpp-coroutines/) · [English](https://aporix.github.io/systems/cpp-coroutines/) | [C++20 example](examples/scheduler.cpp) |
+[简体中文](https://aporix.github.io/zh-cn/) · [English](https://aporix.github.io/)
 
 ## Run locally
 
@@ -26,16 +17,11 @@ npm run build
 npm run preview
 ```
 
-The build checks local links and paired routes, including tags. The replay uses no network calls or device access. To run the independent C++ example with a C++20 compiler, use the following commands.
-
-```sh
-g++ -std=c++20 -Wall -Wextra examples/scheduler.cpp -o /tmp/scheduler
-/tmp/scheduler
-```
+The build checks local links and paired routes. Article indexes only appear when there is published work. Both RSS feeds remain available to existing subscribers.
 
 ## Editorial choices
 
-Publish when experience or evidence changes the answer to a question. There is no posting quota or checklist of topics to cover.
+Keep the front page focused on the questions I pursue and the terms on which I want to collaborate. A public piece should give a peer a reason to change a decision. Explain the original assumption, what challenged it and what someone else can verify. Keep reading notes, drafts and unfinished experiments out of this public repository. There is no posting quota.
 
 When a dependency, model or workload changes, revisit the claims that relied on it. Record the tested version and what changed. Keep the original publication date and set `updated` for a substantive revision. If an article no longer helps a reader make a decision, retire it and remove links in both languages.
 

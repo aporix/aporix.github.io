@@ -14,36 +14,10 @@
   --sl-color-accent-high: #d5fff8;
 }
 
-.comments-block {
-  margin-top: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--sl-color-gray-5);
+html:root:not([data-has-sidebar]) {
+  --sl-content-width: 43rem;
 }
 
-.comments-block h2 {
-  font-size: var(--sl-text-h3);
-}
-
-.comments-block p {
-  color: var(--sl-color-gray-3);
-}
-
-.mermaid-diagram {
-  overflow-x: auto;
-  margin: 1.5rem 0;
-  padding: 1rem;
-  border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.45rem;
-  background: var(--sl-color-black);
-}
-
-.mermaid-diagram svg {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
-}
-
-.mermaid-error {
-  border-color: #b42318;
+.sl-markdown-content {
+  line-height: 1.9;
 }

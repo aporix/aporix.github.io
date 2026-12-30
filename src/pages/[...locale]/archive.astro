@@ -1,12 +1,20 @@
 ---
 import { getCollection } from 'astro:content';
 import BlogLayout from '../../layouts/BlogLayout.astro';
-import { getLocaleConfig } from '../../config/i18n';
+import { getLocaleConfig, localeKeys } from '../../config/i18n';
 import { filterPostsByLocale, formatDate, getPostHref, groupPostsByYear, sortPosts } from '../../lib/posts';
 
-const locale = 'zh-cn';
+export async function getStaticPaths() {
+  const published = await getCollection('posts', ({ data }) => !data.draft);
+  return localeKeys.flatMap((locale) => {
+    const posts = sortPosts(filterPostsByLocale(published, locale));
+    if (!posts.length) return [];
+    return [{ params: { locale: locale === 'en' ? undefined : locale }, props: { locale, posts } }];
+  });
+}
+
+const { locale, posts } = Astro.props;
 const config = getLocaleConfig(locale);
-const posts = sortPosts(filterPostsByLocale(await getCollection('posts', ({ data }) => !data.draft), locale));
 const groups = groupPostsByYear(posts);
 const years = Object.keys(groups).sort((a, b) => Number(b) - Number(a));
 ---

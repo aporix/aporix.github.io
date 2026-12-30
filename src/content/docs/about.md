@@ -1,8 +1,9 @@
 ---
 title: "About and collaboration"
 description: "What keeps my attention and how I like to work with others."
+template: splash
+tableOfContents: false
 ---
-
 
 My interests have grown from network protocols and asynchronous scheduling to streaming speech, inference and agents. One question keeps returning. **As systems grow, can we keep the cost of understanding, changing and verifying one behavior bounded?**
 
@@ -16,4 +17,6 @@ I like to start with a small problem we both care about. A counterexample, a min
 
 I want trust to survive a disagreement, a failed experiment and a real decision about sharing the rewards.
 
-Pick a [project](/projects/), comment on a piece or leave reproduction steps in [GitHub Issues](https://github.com/aporix/aporix.github.io/issues). Please share only public material.
+If you’ve been thinking about the same question, I’d like to hear from you on [GitHub Issues](https://github.com/aporix/aporix.github.io/issues). Please share only public material.
+
+[Home](/) · [简体中文](/zh-cn/about/)

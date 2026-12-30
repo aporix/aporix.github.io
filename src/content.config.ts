@@ -1,7 +1,13 @@
+import { globSync } from 'node:fs';
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
+
+// Astro's glob loader skips cache eviction when the last matching file is removed.
+const postBase = './src/content/posts';
+const pattern = '**/*.{md,mdx}';
+const hasPosts = globSync(postBase + '/' + pattern).length > 0;
 
 export const collections = {
   docs: defineCollection({
@@ -9,10 +15,7 @@ export const collections = {
     schema: docsSchema(),
   }),
   posts: defineCollection({
-    loader: glob({
-      pattern: '**/*.{md,mdx}',
-      base: './src/content/posts',
-    }),
+    loader: hasPosts ? glob({ pattern, base: postBase }) : async () => [],
     schema: z.object({
       title: z.string(),
       description: z.string(),

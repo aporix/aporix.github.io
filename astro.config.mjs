@@ -7,7 +7,9 @@ export default defineConfig({
     starlight({
       title: 'Aporix',
       disable404Route: true,
-      description: 'Real-time AI, inference, systems programming and network protocols.',
+      pagefind: false,
+      pagination: false,
+      credits: false,
       defaultLocale: 'root',
       locales: {
         root: {
@@ -31,28 +33,6 @@ export default defineConfig({
         },
       ],
       customCss: ['./src/styles/custom.css'],
-      components: {
-        Footer: './src/components/FooterWithComments.astro',
-      },
-      sidebar: [
-        { label: 'Home', translations: { 'zh-CN': '首页' }, slug: 'index' },
-        { label: 'About and collaboration', translations: { 'zh-CN': '关于与合作' }, slug: 'about' },
-        {
-          label: 'Experiments and code',
-          translations: { 'zh-CN': '实验与代码' },
-          items: ['projects', 'projects/replay', 'systems/cpp-coroutines'],
-        },
-        {
-          label: 'Engineering notes',
-          translations: { 'zh-CN': '工程笔记' },
-          items: ['notes', 'inference-systems', 'ai-infrastructure', 'agents', 'systems', 'protocols'],
-        },
-        {
-          label: 'Essays',
-          translations: { 'zh-CN': '随笔' },
-          items: ['engineering-philosophy', 'notes/why-aporix', 'writing-system'],
-        },
-      ],
     }),
   ],
 });
